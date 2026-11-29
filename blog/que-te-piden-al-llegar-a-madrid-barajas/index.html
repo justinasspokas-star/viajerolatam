@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<script id="vl-consent-bootstrap">
+window.dataLayer=window.dataLayer||[];
+window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+(function(){
+  var analytics='denied';
+  var marketing='denied';
+  try{
+    var raw=localStorage.getItem('vl_cookie_consent_v1');
+    if(raw){
+      var saved=JSON.parse(raw);
+      if(saved&&saved.version===1&&saved.expiresAt>Date.now()){
+        analytics=saved.analytics?'granted':'denied';
+        marketing=saved.marketing?'granted':'denied';
+      }else{
+        localStorage.removeItem('vl_cookie_consent_v1');
+      }
+    }
+  }catch(error){}
+  gtag('consent','default',{
+    analytics_storage:analytics,
+    ad_storage:marketing,
+    ad_user_data:marketing,
+    ad_personalization:marketing,
+    wait_for_update:500
+  });
+})();
+</script>
+<link href="/assets/vl-cookie-consent.css" rel="stylesheet"/>
+<script defer="" src="/assets/vl-cookie-consent.js"></script>
+
+<meta charset="utf-8"/>
+<meta content="fnxi-_Liw22SOQakruhikIUAjmf3u6mdT79inMc9x9A" name="google-site-verification"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Favicon / browser tab icon -->
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<meta content="#0B1F3A" name="theme-color"/>
+<title>¿Qué te piden al llegar a Madrid-Barajas? Requisitos de entrada | ViajeroLatam</title>
+<meta content="Qué documentos pueden pedirte al llegar a Madrid-Barajas: pasaporte, visado, billete de vuelta, dinero, alojamiento, carta de invitación y seguro de viaje." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://viajerolatam.com/blog/que-te-piden-al-llegar-a-madrid-barajas/" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="¿Qué te piden al llegar a Madrid-Barajas? Requisitos de entrada" property="og:title"/>
+<meta content="Qué documentos pueden pedirte al llegar a Madrid-Barajas: pasaporte, visado, billete de vuelta, dinero, alojamiento, carta de invitación y seguro de viaje." property="og:description"/>
+<meta content="https://viajerolatam.com/blog/que-te-piden-al-llegar-a-madrid-barajas/" property="og:url"/>
+<meta content="https://viajerolatam.com/og-mochila-viajerolatam.png?v=2" property="og:image"/>
+<meta content="ViajeroLatam" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-P1Q2TSMVNJ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-P1Q2TSMVNJ');</script>
+<script id="vl-ga4-affiliate-normalizer">
+(function(){
+  if (window.vlGa4AffiliateNormalizerInstalled) return;
+  window.vlGa4AffiliateNormalizerInstalled = true;
+
+  function getClickId(){
+    try {
+      var key = 'vl_affiliate_click_id';
+      var id = sessionStorage.getItem(key);
+      if (!id) {
+        id = 'vl_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+        sessionStorage.setItem(key, id);
+      }
+      return id;
+    } catch(e) {
+      return 'vl_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+    }
+  }
+
+  function cleanPartner(partner){
+    return String(partner || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9_]+/g, '_')
+      .replace(/^_+|_+$/g, '');
+  }
+
+  function partnerFromEvent(eventName, params){
+    var partner = '';
+    if (eventName.indexOf('click_affiliate_') === 0) {
+      partner = eventName.replace('click_affiliate_', '');
+    }
+    if (!partner && params && params.affiliate_partner) partner = params.affiliate_partner;
+    return cleanPartner(partner || 'unknown');
+  }
+
+  function install(){
+    if (typeof window.gtag !== 'function') {
+      window.setTimeout(install, 50);
+      return;
+    }
+    if (window.gtag.vlAffiliateNormalized) return;
+
+    var originalGtag = window.gtag;
+    function normalizedGtag(){
+      var args = Array.prototype.slice.call(arguments);
+
+      if (args[0] === 'event' && typeof args[1] === 'string') {
+        var originalEventName = args[1];
+        var eventName = originalEventName.toLowerCase();
+
+        if (eventName !== originalEventName) {
+          args[1] = eventName;
+        }
+
+        if (eventName.indexOf('click_affiliate_') === 0) {
+          var params = args[2] && typeof args[2] === 'object' ? args[2] : {};
+          var partner = partnerFromEvent(eventName, params);
+          var clickId = params.affiliate_click_id || getClickId();
+
+          params.event_category = params.event_category || 'affiliate';
+          params.affiliate_partner = partner;
+          params.affiliate_click_id = clickId;
+          params.page_path = window.location.pathname;
+          params.page_location = params.page_location || window.location.href;
+          params.outbound_url = params.outbound_url || params.event_label || params.link_url || '';
+          params.link_text = params.link_text || '';
+
+          args[2] = params;
+
+          originalGtag.apply(window, args);
+
+          originalGtag('event', 'affiliate_outbound_click', {
+            event_category: 'affiliate',
+            affiliate_partner: partner,
+            affiliate_click_id: clickId,
+            source_event: eventName,
+            outbound_url: params.outbound_url,
+            page_path: window.location.pathname,
+            page_location: window.location.href
+          });
+          return;
+        }
+      }
+
+      return originalGtag.apply(window, args);
+    }
+
+    normalizedGtag.vlAffiliateNormalized = true;
+    window.gtag = normalizedGtag;
+  }
+
+  install();
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://viajerolatam.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://viajerolatam.com/blog/"},{"@type":"ListItem","position":3,"name":"Control de entrada Madrid-Barajas","item":"https://viajerolatam.com/blog/que-te-piden-al-llegar-a-madrid-barajas/"}]},{"@type":"Article","headline":"¿Qué te piden al llegar a Madrid-Barajas? Requisitos de entrada","description":"Qué documentos pueden pedirte al llegar a Madrid-Barajas: pasaporte, visado, billete de vuelta, dinero, alojamiento, carta de invitación y seguro de viaje.","datePublished":"2026-11-29","dateModified":"2026-11-29","inLanguage":"es","author":{"@type":"Organization","name":"ViajeroLatam","url":"https://viajerolatam.com/sobre-nosotros/"},"publisher":{"@type":"Organization","name":"ViajeroLatam","url":"https://viajerolatam.com/"},"mainEntityOfPage":"https://viajerolatam.com/blog/que-te-piden-al-llegar-a-madrid-barajas/","image":"https://viajerolatam.com/og-mochila-viajerolatam.png?v=2"}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+:root{--navy:#0B1F3A;--teal:#00C4A1;--mint:#75D8BC;--sand:#F5F0E8;--border:#EAE3D5;--muted:#4A647E;--display:'DM Serif Display',Georgia,serif;--body:'Plus Jakarta Sans',Arial,sans-serif}
+body{font-family:var(--body);color:var(--navy);background:#fff;line-height:1.75}
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:10px 5%;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav img{height:58px;width:auto;display:block;object-fit:contain}.nav-links{display:flex;gap:22px;align-items:center}.nav-links a{text-decoration:none;color:var(--muted);font-weight:800;font-size:14px}.nav-cta{background:var(--navy);color:#fff!important;padding:10px 18px;border-radius:999px}
+.hero{background:url('/hero-bg.jpg') center center/cover no-repeat;color:#fff;padding:76px 5% 66px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:rgba(5,12,40,.68)}.hero-inner{position:relative;max-width:1060px;margin:0 auto}.eyebrow{display:inline-flex;background:rgba(117,216,188,.12);border:1px solid rgba(117,216,188,.28);color:var(--mint);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:900;margin-bottom:18px}h1{font-family:var(--display);font-size:clamp(38px,5.7vw,68px);line-height:1.05;margin-bottom:18px;max-width:900px}h1 em{font-style:italic;color:var(--mint)}.hero p{color:rgba(255,255,255,.78);font-size:18px;max-width:790px;margin-bottom:22px}.btn-row{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;text-decoration:none!important;font-weight:900}.btn-primary{background:var(--teal);color:var(--navy)!important}.btn-secondary{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24);color:#fff!important}.btn-dark{background:var(--navy);color:#fff!important}
+main{padding:58px 5%}.wrap{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:34px;align-items:start}article{min-width:0}article h2{font-family:var(--display);font-size:clamp(30px,4vw,46px);line-height:1.15;margin:42px 0 14px;color:var(--navy)}article h3{font-size:23px;line-height:1.25;margin:26px 0 10px;color:var(--navy)}article p{color:var(--muted);margin-bottom:16px}article ul, article ol{color:var(--muted);margin:12px 0 18px;padding-left:22px}article li{margin:8px 0}
+.answer-box,.note,.source-box{background:var(--sand);border:1px solid var(--border);border-radius:24px;padding:24px;margin:28px 0}.note{background:rgba(0,196,161,.08);border-left:4px solid var(--teal)}.source-box a{color:var(--navy);font-weight:800}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0}.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:18px}.card strong{display:block;color:var(--navy);margin-bottom:6px}.cta-card{background:linear-gradient(135deg,var(--navy),#17365A);color:#fff;border-radius:26px;padding:26px;margin:34px 0}.cta-card h2,.cta-card h3{color:#fff;margin-top:0}.cta-card p{color:rgba(255,255,255,.74)}.cta-card .btn-secondary{background:rgba(255,255,255,.08)}
+.table{display:grid;grid-template-columns:1.1fr 1.3fr 1.3fr;border:1px solid var(--border);border-radius:22px;overflow:hidden;margin:24px 0}.table div{padding:14px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);color:var(--muted);font-size:14px}.table .th{background:var(--navy);color:#fff;font-weight:900}.table div:nth-child(3n){border-right:0}
+aside{position:sticky;top:92px}.side-card{background:var(--sand);border:1px solid var(--border);border-radius:24px;padding:22px;margin-bottom:18px}.side-card h3{font-size:20px;margin-bottom:10px}.side-card p{color:var(--muted);font-size:14px;margin-bottom:12px}.side-card .btn{width:100%;margin-top:8px}
+.related{margin:30px 0;padding:18px 20px;border-radius:20px;background:var(--sand);border:1px solid var(--border)}.related strong{display:block;color:var(--navy);margin-bottom:8px}.related .links{display:flex;flex-wrap:wrap;gap:10px}.related a{color:var(--navy)!important;font-weight:900;text-decoration:underline}
+.site-footer{background:var(--navy);color:rgba(255,255,255,.72);padding:34px 5% 24px;margin-top:44px}.site-footer .footer-inner{max-width:1060px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}.site-footer .footer-brand{max-width:520px}.site-footer p{margin:0;color:rgba(255,255,255,.72)}.site-footer .disclosure{margin-top:8px;font-size:12px;color:rgba(255,255,255,.58)}.site-footer .footer-links{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}.site-footer .footer-links a,.site-footer a{color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.mobile-affiliate-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:999;display:none;gap:8px;padding:9px;border-radius:999px;background:rgba(11,31,58,.94);box-shadow:0 18px 45px rgba(0,0,0,.24);backdrop-filter:blur(12px)}.mobile-affiliate-bar a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:42px;border-radius:999px;text-decoration:none!important;font-weight:900;font-size:13px}.ma-primary{background:var(--teal);color:var(--navy)!important}.ma-secondary{background:#fff;color:var(--navy)!important}
+@media(max-width:860px){.nav-links a:not(.nav-cta){display:none}nav{padding:8px 16px;min-height:68px}nav img{height:44px;max-width:205px}.nav-cta{font-size:13px;padding:10px 14px}.hero{padding:56px 16px 42px;text-align:center}.hero p{font-size:15px}.wrap{grid-template-columns:1fr;gap:18px}main{padding:34px 16px}aside{display:none}.grid{grid-template-columns:1fr}.table{grid-template-columns:1fr}.table .th{display:none}.table div{border-right:0}.btn-row{display:grid;grid-template-columns:1fr}.btn{width:100%;padding:12px 16px}.related .links{display:grid;grid-template-columns:1fr}.related a{text-decoration:none!important;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;width:100%}.site-footer{padding:24px 16px 96px}.site-footer .footer-inner{display:grid;grid-template-columns:1fr;gap:14px}.site-footer .footer-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}.site-footer .footer-links a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:10px 12px;border-radius:12px;text-align:center}body{padding-bottom:74px}.mobile-affiliate-bar{display:flex}}
+@media(max-width:480px){h1{font-size:33px}.site-footer .footer-links{grid-template-columns:1fr}.mobile-affiliate-bar a{font-size:12px}}
+</style>
+<style id="vl-single-compare-cta-style">
+
+/* Mobile sticky CTA — one clean compare button */
+.mobile-affiliate-bar.single-compare-cta,
+.mobile-affiliate-bar.vl-single-compare-cta{
+  background:rgba(255,255,255,.96)!important;
+  border:1px solid #E4EDF5!important;
+  border-radius:22px!important;
+  padding:10px 12px 9px!important;
+  flex-direction:column!important;
+  gap:6px!important;
+  box-shadow:0 16px 45px rgba(11,31,58,.18)!important;
+}
+.mobile-affiliate-bar.single-compare-cta .ma-big,
+.mobile-affiliate-bar.vl-single-compare-cta .ma-big{
+  width:100%!important;
+  min-height:52px!important;
+  border-radius:999px!important;
+  background:#69C7AD!important;
+  color:#0B1F3A!important;
+  font-size:15px!important;
+  font-weight:900!important;
+  box-shadow:0 10px 22px rgba(0,196,161,.24)!important;
+}
+.mobile-affiliate-bar.single-compare-cta span,
+.mobile-affiliate-bar.vl-single-compare-cta span{
+  display:block;
+  text-align:center;
+  font-size:11px;
+  line-height:1.25;
+  color:#8FA4B8;
+  font-weight:600;
+}
+@media(max-width:480px){
+  .mobile-affiliate-bar.single-compare-cta .ma-big,
+  .mobile-affiliate-bar.vl-single-compare-cta .ma-big{font-size:14px!important}
+  .mobile-affiliate-bar.single-compare-cta span,
+  .mobile-affiliate-bar.vl-single-compare-cta span{font-size:10.5px}
+}
+
+</style>
+<meta content="¿Qué te piden al llegar a Madrid-Barajas? Requisitos de entrada" name="twitter:title"/><meta content="Qué documentos pueden pedirte al llegar a Madrid-Barajas: pasaporte, visado, billete de vuelta, dinero, alojamiento, carta de invitación y seguro de viaje." name="twitter:description"/><meta content="https://viajerolatam.com/og-mochila-viajerolatam.png?v=2" name="twitter:image"/><meta content="Icono de ViajeroLatam con mochila viajera" property="og:image:alt"/>  <link rel="stylesheet" href="/assets/vl-whatsapp.css">
+<style>.vl-toc,.vl-chkl,.vl-price-note{background:#f5f8fa;border:1px solid #dde8eb;border-radius:20px;padding:18px 22px;margin:22px 0}.vl-toc a{font-weight:750;color:#0b5360}.vl-toc li{margin:5px 0}.vl-pills{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}.vl-pills a{padding:9px 13px;border:1px solid #c6e8e0;border-radius:999px;background:#eef9f6;color:#0b1f3a;font-size:14px;text-decoration:none;font-weight:800}.vl-pills a:hover{background:#d5f3eb}.vl-table{overflow-x:auto;margin:22px 0}.vl-table table{border-collapse:collapse;width:100%;min-width:570px;font-size:14px}.vl-table th{background:#0b1f3a;color:#fff;text-align:left;padding:13px}.vl-table td{border-bottom:1px solid #dde8eb;color:#4a647e;padding:13px;vertical-align:top}.vl-table tr:nth-child(even){background:#f6f9fa}.vl-lastupdate{font-size:13px;color:#547084}.vl-textlink{font-weight:800;color:#0b5265}@media(max-width:640px){.vl-pills a{flex:1 1 43%;text-align:center}}</style>
+<style>
+.hero{background:linear-gradient(120deg,#0b1f3a,#153c56);padding:64px 5% 58px}.hero:before{display:none}.hero h1{font-size:clamp(34px,5.2vw,62px)}.hero p{max-width:720px}.vl-docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.vl-docs .card{padding:18px}.vl-docs .card p{margin:0;font-size:14px}.vl-docs .card strong{font-size:16px}.vl-num{font-size:12px;font-weight:800;color:#0b6257;display:block;margin-bottom:6px}.vl-check{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid #dde8eb;cursor:pointer;color:var(--navy);font-size:15px}.vl-check input{flex:0 0 20px;width:20px;height:20px;accent-color:#008c79;margin-top:4px}.vl-check:last-child{border:0}.vl-money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.vl-money div{background:#f5f8fa;border:1px solid #dde8eb;border-radius:14px;padding:15px}.vl-money strong{display:block;font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}.vl-money span{font-size:13px;color:var(--muted)}article [id]{scroll-margin-top:95px}article a{overflow-wrap:anywhere}article details{border-bottom:1px solid var(--border);padding:14px 0}article summary{font-weight:800;color:var(--navy);cursor:pointer}article details p{margin:10px 0 0}.source-box li{font-size:14px}.vl-date-note{font-size:13px;color:#4a647e}
+@media(max-width:860px){.hero{padding:42px 16px 34px}.hero h1{font-size:clamp(33px,8vw,48px)}article h2{font-size:30px;margin-top:32px}.answer-box,.note,.source-box,.cta-card{padding:18px;border-radius:18px}.vl-docs{grid-template-columns:1fr}.vl-money strong{font-size:19px}.vl-money div{padding:12px}.site-footer{padding-bottom:120px}article [id]{scroll-margin-top:84px}}
+@media(max-width:360px){.vl-money{grid-template-columns:1fr}.nav-cta{padding:9px 10px}.nav-links{gap:8px}nav img{max-width:155px}}
+</style></head>
+<body><nav><a class="brand-logo" href="/"><img alt="ViajeroLatam" src="/logo-vl-original-20260528.png"/></a><div class="nav-links"><a href="/resultados/">Comparador</a><a href="/visa-schengen/">Visa Schengen</a><a href="/blog/">Artículos</a><a class="nav-cta" href="/#comparar">Comparar ahora</a></div></nav>
+<header class="hero"><div class="hero-inner"><div class="eyebrow">✈️ Guía práctica · Llegadas a España</div><h1>¿Qué te piden al llegar a <em>Madrid-Barajas?</em></h1><p>Prepara los documentos para pasar el control de pasaportes en el aeropuerto de Madrid: alojamiento, dinero, billete de regreso, visado y seguro médico según tu situación.</p><div class="btn-row"><a class="btn btn-primary" href="#checklist">Ver checklist de documentos</a><a class="btn btn-secondary" href="#seguro">¿Necesito seguro de viaje?</a></div></div></header>
+<main><div class="wrap"><article>
+<p class="vl-lastupdate">Revisado el 29 de noviembre de 2026 · Guía para viajeros internacionales</p>
+<div class="answer-box"><p><strong>Respuesta rápida:</strong> si aterrizas en Madrid desde fuera del espacio Schengen para una visita corta, la Policía puede comprobar tu pasaporte, visado si lo necesitas, motivo de viaje, alojamiento, billete de regreso y medios económicos. El seguro médico es obligatorio para las solicitudes de visado Schengen correspondientes y recomendable para viajeros exentos. No todos los pasajeros pasan el mismo control.</p></div>
+<div class="vl-toc"><strong>En esta guía</strong><ol><li><a href="#documentos">Documentos de entrada</a></li><li><a href="#dinero">Cuánto dinero necesitas</a></li><li><a href="#alojamiento">Hotel o carta de invitación</a></li><li><a href="#nacionalidad">Requisitos según nacionalidad</a></li><li><a href="#seguro">Seguro médico de viaje</a></li><li><a href="#control">Preguntas de inmigración y llegada</a></li><li><a href="#checklist">Checklist para el aeropuerto</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ol></div>
+<h2 id="documentos">¿Qué documentos te pueden pedir en el aeropuerto de Madrid?</h2><p>Para una entrada turística o privada de corta estancia, prepara estos documentos antes de salir de casa. Los agentes pueden pedir pruebas adicionales según el caso.</p>
+<div class="vl-docs">
+<div class="card"><span class="vl-num">01 · Identidad</span><strong>Pasaporte válido</strong><p>Para nacionales de terceros países en estancia corta, debe haber sido expedido en los últimos diez años y, por regla general, conservar al menos tres meses de validez tras la salida prevista de Schengen.</p></div>
+<div class="card"><span class="vl-num">02 · Permiso</span><strong>Visado si corresponde</strong><p>Depende de nacionalidad, documento y motivo. Si eres residente, lleva también el permiso o documento de regreso pertinente.</p></div>
+<div class="card"><span class="vl-num">03 · Regreso</span><strong>Billete de vuelta</strong><p>Ten a mano el billete confirmado de regreso o de continuación del viaje, con tu nombre y fechas.</p></div>
+<div class="card"><span class="vl-num">04 · Estancia</span><strong>Prueba de alojamiento</strong><p>Reservas de hotel, alojamiento turístico o carta de invitación oficial si te hospedas con un particular.</p></div>
+<div class="card"><span class="vl-num">05 · Recursos</span><strong>Medios económicos</strong><p>Documentación que acredite fondos disponibles para la estancia y el retorno, si te la solicitan.</p></div>
+<div class="card"><span class="vl-num">06 · Motivo</span><strong>Plan de viaje y documentación adicional</strong><p>Itinerario, invitación a un evento o documentos de tu visita. Lleva el certificado del seguro si procede.</p></div></div>
+<div class="note"><strong>Si eres ciudadano de la UE, EEE o Suiza:</strong> normalmente basta un DNI nacional o pasaporte válido para entrar en España. Los familiares con derechos de libre circulación y los residentes con permiso válido tienen reglas específicas. Esta guía se centra en visitantes de corta estancia de fuera de la UE.</div>
+<h2 id="dinero">¿Cuánto dinero te piden para entrar en España por Madrid?</h2><p>La referencia se calcula con el 10 % del salario mínimo mensual bruto por viajero y día, con un mínimo por persona del 90 % del salario mínimo. En 2026, el SMI es de 1.221 € mensuales según el Real Decreto 126/2026: la referencia diaria resulta de 122,10 €, con un mínimo de 1.098,90 € por persona.</p>
+<div class="vl-money"><div><strong>122,10 €</strong><span>por persona y día · referencia 2026</span></div><div><strong>1.098,90 €</strong><span>mínimo por persona · referencia 2026</span></div><div><strong>1.221 €</strong><span>ejemplo: 10 días, una persona</span></div><div><strong>3.663 €</strong><span>ejemplo: 30 días, una persona</span></div></div>
+<p class="vl-date-note">Ejemplos calculados para 2026, sin ajustes particulares. Para viajes desde enero de 2027 verifica la cuantía vigente antes de salir. Interior publica la fórmula y Exteriores confirma los importes de referencia.</p>
+<p>No necesitas llevar todo en efectivo. Interior admite distintas formas de acreditación de recursos, incluidas tarjetas con justificantes bancarios adecuados. Lleva documentación bancaria actualizada y no confíes únicamente en mostrar una aplicación o captura de pantalla. Cuenta desde el día de entrada hasta el día de salida, ambos incluidos.</p>
+<h2 id="alojamiento">¿Necesito reserva de hotel o carta de invitación?</h2><div class="grid"><div class="card"><strong>Si vas a un hotel o apartamento</strong><p>Guarda la confirmación, dirección, fechas y datos de contacto. Si cambias de alojamiento durante el viaje, prepara también esas reservas.</p></div><div class="card"><strong>Si vas a casa de familiares o amigos</strong><p>La persona que te hospeda puede tramitar la carta de invitación oficial ante la Policía Nacional. Un mensaje de WhatsApp no equivale a ese documento.</p></div></div><p>La carta acredita el hospedaje, no garantiza la entrada ni sustituye a la prueba de los restantes requisitos. Si tus padres vienen a visitarte, consulta también <a class="vl-textlink" href="/blog/seguro-viaje-padres-visitan-espana/">cómo contratar un seguro para familiares que visitan España</a>.</p>
+<h2 id="nacionalidad">Requisitos para llegar a Madrid desde Latinoamérica según tu nacionalidad</h2><p>El país de salida no determina por sí solo si necesitas visado: importa tu nacionalidad, el pasaporte que utilizas y tu situación migratoria.</p><div class="grid"><div class="card"><strong>Habitualmente exentos de visado de corta estancia</strong><p>Colombia, Venezuela, Perú, Argentina, México, Chile, Brasil, Uruguay y Paraguay, para turismo con pasaporte que reúna las condiciones y dentro del límite aplicable.</p></div><div class="card"><strong>Habitualmente necesitan visado Schengen</strong><p>Cuba, Ecuador, Bolivia, República Dominicana y Haití, salvo que exista una excepción o documentación válida que modifique la exigencia.</p></div></div><p>Para estancias cortas se aplica normalmente el límite de 90 días en cualquier periodo de 180 días en el conjunto del espacio Schengen. No es un permiso de trabajo ni se reinicia automáticamente al viajar a otro país Schengen. Consulta el consulado competente y las reglas actualizadas de la UE antes de viajar.</p><p>Si necesitas preparar también tu seguro, consulta las guías por origen:</p><div class="vl-pills"><a href="/seguro-viaje/colombia-a-espana/">Colombia → España</a><a href="/seguro-viaje/venezuela-a-espana/">Venezuela → España</a><a href="/seguro-viaje/peru-a-espana/">Perú → España</a><a href="/seguro-viaje/argentina-a-espana/">Argentina → España</a><a href="/seguro-viaje/mexico-a-espana/">México → España</a><a href="/seguro-viaje/chile-a-espana/">Chile → España</a><a href="/seguro-viaje/uruguay-a-espana/">Uruguay → España</a><a href="/seguro-viaje/cuba-a-espana/">Cuba → España</a><a href="/seguro-viaje/ecuador-a-espana/">Ecuador → España</a><a href="/seguro-viaje/bolivia-a-espana/">Bolivia → España</a><a href="/seguro-viaje/republica-dominicana-a-espana/">República Dominicana → España</a><a href="/seguro-viaje/haiti-a-espana/">Haití → España</a><a href="/seguro-viaje/paraguay-a-espana/">Paraguay → España</a></div>
+<h2 id="seguro">¿Te piden seguro médico de viaje al llegar a Madrid-Barajas?</h2><p><strong>No hay una obligación universal de seguro médico para todos los turistas.</strong> En las solicitudes de visado Schengen de corta estancia a las que se aplica el artículo 15 del Código de Visados se exige un seguro médico válido para el espacio Schengen, con un mínimo de 30.000 € y cobertura de asistencia médica urgente, hospitalización de urgencia y repatriación. Lleva el certificado si has viajado con un visado que requiere este seguro.</p><p>Si viajas sin visado por estar exento, contratar una póliza sigue siendo recomendable para afrontar los gastos médicos imprevistos que cubra el producto. Comprueba que tu país de residencia, edad, fechas y destino sean admitidos y que el certificado corresponda a tus datos reales.</p>
+<div class="cta-card"><h2>¿Preparas un viaje a España?</h2><p>Compara seguros según tu país de residencia, fechas y destino. Revisa asistencia médica, repatriación, franquicia y condiciones antes de contratar.</p><a class="btn btn-primary" href="/#comparar">Comparar seguros de viaje →</a><p style="font-size:12px;margin:14px 0 0">Comparación gratuita. Podemos recibir una comisión de afiliación sin coste adicional para ti.</p></div>
+<h2 id="control">¿Qué preguntas hacen en inmigración en Madrid-Barajas?</h2><p>No hay un interrogatorio fijo para todos. Estas son preguntas posibles para comprobar el motivo y las condiciones de una visita:</p><ul><li>¿A qué vienes a España y cuánto tiempo te vas a quedar?</li><li>¿Dónde te vas a alojar? ¿Vas a visitar a alguien?</li><li>¿Cuándo regresas o a qué país continúas?</li><li>¿Cómo vas a financiar la estancia?</li></ul><p>Responde con claridad y sinceridad, de acuerdo con tus documentos y planes reales. Si no entiendes una pregunta, pide que te la repitan o solicita ayuda lingüística.</p>
+<h3>¿Qué pasa después de aterrizar?</h3><ol><li>Sigue las indicaciones de llegadas o conexiones y el carril de pasaportes que corresponda a tu documentación.</li><li>Si entras desde fuera de Schengen, pasa el control de frontera; el sistema EES puede registrar datos biométricos de los viajeros sujetos a él.</li><li>Recoge tu equipaje si Madrid es tu destino y pasa por aduanas cuando corresponda. Declara los bienes sujetos a declaración.</li><li>Sal a la zona de llegadas o sigue las instrucciones de conexión de tu aerolínea.</li></ol><p>Si tu primer aeropuerto Schengen fue París, Lisboa u otro, normalmente el control de entrada se realiza allí, no en Madrid al aterrizar en un vuelo interno. Consulta las condiciones de tránsito de tu itinerario.</p><div class="note"><strong>EES y ETIAS son distintos.</strong> El registro de entradas y salidas EES no es un visado. Para saber si ETIAS está operativo y si te afecta en tu fecha de viaje, revisa el portal oficial de la UE; no pagues por autorizaciones que todavía no puedan solicitarse.</div>
+<h2 id="checklist">Checklist de documentos antes de viajar a Madrid</h2><p>Marca los documentos que ya tienes preparados. Los que no correspondan a tu situación puedes omitirlos.</p><div class="vl-chkl"><label class="vl-check"><input type="checkbox" id="doc-0"><span>Pasaporte original vigente y visado o permiso, si corresponde</span></label><label class="vl-check"><input type="checkbox" id="doc-1"><span>Billete de regreso o continuación con fechas confirmadas</span></label><label class="vl-check"><input type="checkbox" id="doc-2"><span>Reserva de alojamiento o carta de invitación oficial</span></label><label class="vl-check"><input type="checkbox" id="doc-3"><span>Pruebas de recursos económicos disponibles</span></label><label class="vl-check"><input type="checkbox" id="doc-4"><span>Certificado del seguro de viaje, cuando sea exigible o si lo has contratado</span></label><label class="vl-check"><input type="checkbox" id="doc-5"><span>Dirección del alojamiento, itinerario y contacto de la persona que te recibe</span></label></div><p>Guarda los documentos en una carpeta accesible sin conexión y lleva los originales o justificantes exigidos. No dejes el pasaporte ni la documentación esencial en el equipaje facturado.</p>
+<h2>Errores que conviene evitar antes de pasar el control fronterizo</h2><ul><li>Comprar un billete de regreso sin comprobar las fechas o no disponer de una reserva confirmada.</li><li>Confundir una invitación informal con la carta oficial.</li><li>Suponer que una exención de visado elimina los demás requisitos.</li><li>Presentar documentación falsa, incompleta o contradictoria.</li><li>Confundir una visita turística con una autorización para trabajar o residir.</li></ul>
+<h2 id="faq">Preguntas frecuentes sobre llegar a Madrid-Barajas</h2><details><summary>¿Qué documentos piden al llegar al aeropuerto de Madrid?</summary><p>En un control de entrada desde fuera de Schengen pueden comprobar el pasaporte, el visado cuando corresponda, el motivo del viaje, el alojamiento, el billete de regreso y los recursos económicos. Los requisitos dependen de tu situación.</p></details><details><summary>¿Es obligatorio el seguro de viaje para entrar a España por Madrid?</summary><p>No es una exigencia general idéntica para todos los turistas. Para el visado Schengen de corta estancia, cuando corresponda, se exige un seguro médico con cobertura mínima de 30.000 euros, salvo excepciones legales. Para turistas exentos de visado es recomendable.</p></details><details><summary>¿Puedo entrar a Madrid sin reserva de hotel si me alojo con familiares?</summary><p>Puedes acreditar el hospedaje particular mediante la carta de invitación oficial, tramitada en España por la persona que te acoge. No sustituye a los restantes requisitos de entrada.</p></details><details><summary>¿Tengo que llevar todo el dinero en efectivo?</summary><p>No. Puedes acreditar recursos disponibles mediante medios admitidos por Interior, como efectivo o tarjetas acompañadas de documentación bancaria adecuada. No dependas exclusivamente de una captura de la banca móvil.</p></details><details><summary>¿Dónde paso el control si hago escala en París o Lisboa?</summary><p>Normalmente se realiza en el primer aeropuerto donde entras al espacio Schengen si después continúas en un vuelo interno Schengen. Sigue la señalización y consulta el itinerario con tu aerolínea.</p></details><details><summary>¿Tener visado garantiza la entrada a España?</summary><p>No. La autoridad fronteriza puede comprobar que cumples las condiciones de entrada también cuando tienes visado.</p></details><details><summary>¿Qué ocurre si me deniegan la entrada en Barajas?</summary><p>Tienes derecho a recibir una resolución motivada, información sobre los recursos y asistencia letrada y de intérprete cuando proceda. Consulta a un profesional si necesitas asesoramiento individual.</p></details>
+<div class="source-box"><strong>Fuentes oficiales y actualización</strong><ul><li><a href="https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/extranjeria/regimen-general/entrada-requisitos-y-condiciones/" rel="noopener noreferrer" target="_blank">Ministerio del Interior: requisitos de entrada y medios económicos</a></li><li><a href="https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/extranjeria/regimen-general/carta-de-invitacion/index.html" rel="noopener noreferrer" target="_blank">Carta de invitación oficial</a></li><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-3815" rel="noopener noreferrer" target="_blank">BOE: salario mínimo 2026</a> y <a href="https://www.exteriores.gob.es/Embajadas/singapur/es/ServiciosConsulares/Paginas/index.aspx?scca=Visados&amp;scco=Singapur&amp;scd=267&amp;scs=Visado+de+estancia+%28visado+Schengen%29" rel="noopener noreferrer" target="_blank">Exteriores: cuantías de referencia</a></li><li><a href="https://eur-lex.europa.eu/legal-content/ES/ALL/?uri=CELEX%3A02018R1806-20251230" rel="noopener noreferrer" target="_blank">Reglamento UE 2018/1806: países con visado y exentos</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/spa" rel="noopener noreferrer" target="_blank">Código de Visados, artículo 15</a></li><li><a href="https://travel-europe.europa.eu/es/pub/ltr" rel="noopener noreferrer" target="_blank">UE: EES y ETIAS</a></li><li><a href="https://www.aena.es/es/adolfo-suarez-madrid-barajas/servicios-del-aeropuerto/categorias-y-terminales/zona-de-llegadas.html" rel="noopener noreferrer" target="_blank">Aena: zona de llegadas de Madrid-Barajas</a></li></ul><p>Información general, no asesoramiento migratorio individual. Comprueba las reglas vigentes para tu nacionalidad, situación y fecha de viaje. La decisión de entrada corresponde a las autoridades competentes.</p></div>
+<div class="related"><strong>Guías útiles antes de salir</strong><div class="links"><a href="/blog/seguro-viaje-padres-visitan-espana/">Familiares que visitan España</a><a href="/visa-schengen/">Visado Schengen</a><a href="/blog/seguro-viaje-obligatorio-europa-latinoamericanos/">¿Es obligatorio el seguro de viaje?</a><a href="/blog/documentos-viajar-espana-desde-colombia-2026/">Documentos para viajar desde Colombia</a></div></div>
+</article><aside><div class="side-card"><h3>Prepara tu llegada</h3><p>Consulta los documentos y marca los que ya tienes preparados.</p><a class="btn btn-dark" href="#checklist">Ver checklist</a></div><div class="side-card"><h3>¿Viajas a España?</h3><p>Compara seguros por origen, fechas y número de viajeros.</p><a class="btn btn-primary" href="/#comparar">Comparar seguros</a></div></aside></div></main><footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><p><strong>© ViajeroLatam</strong> · Comparador independiente para viajeros latinoamericanos.</p><p class="disclosure">Podemos recibir una comisión si contratas desde nuestros enlaces afiliados, sin coste adicional para ti.</p></div><div class="footer-links"><a href="/">Inicio</a><a href="/resultados/">Comparar</a><a href="/visa-schengen/">Visa Schengen</a><a href="/blog/">Artículos</a><a href="/como-elegimos/">Cómo elegimos</a><a href="/contacto/">Contacto</a></div></div></footer>
+<div aria-label="Comparar seguros gratis" class="mobile-affiliate-bar vl-single-compare-cta"><a class="ma-primary ma-big" href="/#comparar">🔍 Comparar seguros gratis</a><span>Compara coberturas, límites y condiciones antes de contratar</span></div>
+<script>document.addEventListener('click',function(e){var link=e.target.closest('a');if(!link||typeof gtag!=='function')return;var href=link.getAttribute('href')||'';if(href.indexOf('/resultados/')!==-1)gtag('event','click_comparar_seguros_gratis',{event_category:'lead',event_label:href,page_location:window.location.href});});</script>  <script defer src="/assets/vl-whatsapp.js"></script>
+</body>
+</html>
