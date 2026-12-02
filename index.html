@@ -2591,14 +2591,14 @@ section#como-funciona.how{position:relative;isolation:isolate;overflow:hidden;ba
 @media screen and (max-width:768px){
   section#comparar.hero{
     min-height:0!important;height:auto!important;justify-content:flex-start!important;
-    padding:calc(var(--vl-nav-h,66px) + clamp(38px,12vw,76px)) 12px 30px!important;
-    background-color:#081635!important;
-    background-image:linear-gradient(180deg,rgba(8,22,53,.02) 0%,rgba(8,22,53,.16) 52%,#081635 100%),url("/hero-bg-m-top.webp")!important;
-    background-position:center var(--vl-nav-h,66px),center var(--vl-nav-h,66px)!important;
-    background-size:100% clamp(132px,41vw,218px),100% auto!important;
+    padding:calc(var(--vl-nav-h,66px) + clamp(38px,12vw,76px)) 12px min(40vw,270px)!important;
+    background-color:#011239!important;
+    background-image:url("/hero-bg-m-top.webp"),url("/hero-bg-m-bottom.webp")!important;
+    background-position:center var(--vl-nav-h,66px),center bottom!important;
+    background-size:100% auto,100% auto!important;
     background-repeat:no-repeat!important;
   }
-  section#comparar.hero::before{background:linear-gradient(180deg,transparent 0%,rgba(8,22,53,.12) 13%,#081635 38%)!important;pointer-events:none}
+  section#comparar.hero::before{background:rgba(1,10,40,.10)!important;pointer-events:none}
   #comparar .hero-inner{width:100%!important;max-width:520px!important;display:flex!important;flex-direction:column!important;gap:0!important;padding:0!important;margin:0 auto!important;min-width:0}
   #comparar .hero-eyebrow.vl-hero-travel-sticker{max-width:100%!important;width:auto!important;min-width:0;padding:5px 10px!important;margin:0 auto 10px!important;background:rgba(9,27,56,.91);border:1px solid #83CDB6;color:#F1F4FC;font-size:clamp(10.5px,2.7vw,12px)!important;line-height:1.35!important;box-shadow:none;border-radius:20px;animation:none}
   #comparar .vl-hero-sticker-copy strong{color:#75D8BC;font-weight:700}
