@@ -2577,6 +2577,15 @@ section#como-funciona.how{position:relative;isolation:isolate;overflow:hidden;ba
 }
 @media(prefers-reduced-motion:reduce){.home-proof-strip .home-proof-item{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
 </style>
+<style id="vl-hero-travel-sticker-v1">
+#comparar .hero-eyebrow.vl-hero-travel-sticker{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:min(100%,690px)!important;box-sizing:border-box;padding:7px 15px!important;border:2px solid #D6F4E9;border-radius:26px;background:#E9F8F1;color:#122747;box-shadow:0 3px 0 #75BFA4,0 6px 16px #0003;font-size:clamp(12px,1.1vw,15px);font-weight:750;line-height:1.35;letter-spacing:0;text-align:center}
+#comparar .vl-hero-sticker-copy{min-width:0}
+#comparar .vl-hero-sticker-copy strong{color:#006C58;font-weight:850}
+#comparar .vl-hero-sticker-globe{display:flex;flex:0 0 29px;align-items:center;justify-content:center;width:29px;height:29px;filter:drop-shadow(0 1px 1px #16395433)}
+#comparar .vl-hero-sticker-globe svg{display:block;width:100%;height:auto}
+@media(max-width:600px){#comparar .hero-eyebrow.vl-hero-travel-sticker{padding:7px 10px!important;gap:6px;font-size:11.5px!important;line-height:1.4!important;border-radius:19px}#comparar .vl-hero-sticker-globe{flex-basis:25px;width:25px;height:25px}}
+@media(prefers-reduced-motion:reduce){#comparar .hero-eyebrow.vl-hero-travel-sticker{animation:none;opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <!-- HOME COMPARADOR PRINCIPAL · 2026-09-07 -->
@@ -2656,10 +2665,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMobMenu
 <!-- HERO -->
 <section class="hero" id="comparar">
 <div class="hero-inner" style="position:relative;z-index:10;width:100%;max-width:860px;margin:0 auto;padding:0 5%;text-align:center">
-<div class="hero-eyebrow">
-<span class="eyebrow-dot"></span>
-    Comparador independiente para viajeros de Latinoamérica
-  </div>
+<div class="hero-eyebrow vl-hero-travel-sticker">
+<span class="vl-hero-sticker-globe" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" focusable="false"><circle cx="16" cy="16" r="13" fill="#A8E5EF" stroke="#FFFFFF" stroke-width="3"/><circle cx="16" cy="16" r="11.5" fill="#A8E5EF" stroke="#17385C" stroke-width="1.5"/><path d="m7 10 5-4 4 2-1 4-4 1-1 4-4-2zm10 5 5-3 5 4-3 5-5 5-3-4 2-3z" fill="#38AD89"/><path d="M5 16h22M16 5c-7 6-7 16 0 22m0-22c7 6 7 16 0 22" fill="none" stroke="#17385C" stroke-width=".8" opacity=".48"/></svg></span>
+<span class="vl-hero-sticker-copy">Comparador independiente para viajeros de <strong>Latinoamérica y Europa</strong></span>
+</div>
 <h1>Compara seguros de viaje<br/><em>antes de contratar</em></h1>
 <p class="hero-sub">Revisa precios, coberturas y condiciones para viajar a España, Europa o EE. UU. La contratación se realiza directamente con la aseguradora o proveedor.</p>
 <div class="search-box" style="display:block;padding:20px 24px;max-width:720px">
