@@ -2586,6 +2586,74 @@ section#como-funciona.how{position:relative;isolation:isolate;overflow:hidden;ba
 @media(max-width:600px){#comparar .hero-eyebrow.vl-hero-travel-sticker{padding:5px 9px!important;gap:5px;font-size:11px!important;line-height:1.4!important;border-radius:17px}#comparar .vl-hero-sticker-globe{flex-basis:19px;width:19px;height:19px}}
 @media(prefers-reduced-motion:reduce){#comparar .hero-eyebrow.vl-hero-travel-sticker{animation:none;opacity:1;transform:none}}
 </style>
+<style id="vl-home-mobile-premium-v1">
+/* Mobile homepage hero only. Existing form, calendar and autocomplete remain unchanged. */
+@media screen and (max-width:768px){
+  section#comparar.hero{
+    min-height:0!important;height:auto!important;justify-content:flex-start!important;
+    padding:calc(var(--vl-nav-h,66px) + clamp(38px,12vw,76px)) 12px 30px!important;
+    background-color:#081635!important;
+    background-image:linear-gradient(180deg,rgba(8,22,53,.02) 0%,rgba(8,22,53,.16) 52%,#081635 100%),url("/hero-bg-m-top.webp")!important;
+    background-position:center var(--vl-nav-h,66px),center var(--vl-nav-h,66px)!important;
+    background-size:100% clamp(132px,41vw,218px),100% auto!important;
+    background-repeat:no-repeat!important;
+  }
+  section#comparar.hero::before{background:linear-gradient(180deg,transparent 0%,rgba(8,22,53,.12) 13%,#081635 38%)!important;pointer-events:none}
+  #comparar .hero-inner{width:100%!important;max-width:520px!important;display:flex!important;flex-direction:column!important;gap:0!important;padding:0!important;margin:0 auto!important;min-width:0}
+  #comparar .hero-eyebrow.vl-hero-travel-sticker{max-width:100%!important;width:auto!important;min-width:0;padding:5px 10px!important;margin:0 auto 10px!important;background:rgba(9,27,56,.91);border:1px solid #D6B66C;color:#F1F4FC;font-size:clamp(10.5px,2.7vw,12px)!important;line-height:1.35!important;box-shadow:none;border-radius:20px;animation:none}
+  #comparar .vl-hero-sticker-copy strong{color:#F3D28A;font-weight:700}
+  #comparar .hero-inner>h1{font-size:clamp(27px,7.5vw,39px)!important;line-height:1.08!important;letter-spacing:-.025em!important;margin:0 auto 8px!important;max-width:100%!important;animation:none}
+  #comparar .hero-inner>h1 em{color:#F3D28A!important;font-style:italic;display:inline-block}
+  #comparar .hero-inner>h1::after{content:"";display:block;width:68px;height:2px;margin:9px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,#D8B66A,transparent)}
+  #comparar .hero-inner>p.hero-sub{font-size:clamp(12px,3.2vw,14px)!important;line-height:1.45!important;max-width:440px!important;margin:0 auto 14px!important;color:#E0E7F1!important;animation:none}
+  #comparar .search-box{display:block!important;box-sizing:border-box;width:100%!important;max-width:460px!important;margin:0 auto!important;padding:13px 12px!important;background:linear-gradient(155deg,#fff,#F8FAFC)!important;border:1.5px solid #D9B66B!important;border-radius:22px!important;box-shadow:0 10px 28px #0004,0 0 0 3px #D9B66B13!important;animation:none;overflow:visible!important}
+  #comparar #vl-search-form{width:100%;min-width:0;text-align:left}
+  #comparar #vl-search-form .search-top-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:3px!important;align-items:stretch!important;margin:0 0 9px!important;overflow:visible!important}
+  #comparar #vl-search-form .vl-field{min-width:0!important;width:100%!important;box-sizing:border-box}
+  #comparar #vl-search-form .sb-label{display:block;font-size:10px!important;font-weight:700!important;letter-spacing:.045em;line-height:1.3!important;margin:0 0 4px!important;color:#263B59!important;text-align:left!important}
+  #comparar #vl-search-form .search-top-row .vl-swap-wrap{width:100%!important;height:30px!important;padding:0!important;margin:0!important;align-items:center!important;justify-content:center!important;position:relative}
+  #comparar #vl-search-form .vl-swap-wrap::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:1px;background:linear-gradient(90deg,transparent,#E1E6EC,transparent);pointer-events:none}
+  #comparar #vl-search-form .vl-swap-btn{position:relative;width:38px!important;height:30px!important;min-height:30px!important;border:1px solid #E1D2AA!important;border-radius:9px!important;background:#fff;color:#715624;box-shadow:0 2px 6px #0B1F3A12!important}
+  #comparar #vl-search-form .vl-swap-btn svg{width:17px!important;height:17px!important;transform:rotate(90deg)}
+  #comparar #vl-search-form .vl-swap-btn.is-reversed svg{transform:rotate(270deg)}
+  #comparar #vl-search-form .search-top-row .vl-control:not(.vl-place-original),
+  #comparar #vl-search-form .search-top-row .vl-place-input{width:100%!important;max-width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;box-sizing:border-box;padding:9px 45px 9px 11px!important;font-size:16px!important;line-height:1.3!important;border-radius:11px!important;background:#fff;border:1px solid #CBD6E2;box-shadow:0 3px 8px #102C4B09}
+  #comparar #vl-search-form .vl-place-toggle{height:40px!important;width:42px!important;right:2px;top:2px;color:#233B58}
+  #comparar #vl-search-form .vl-place-menu{min-width:0;max-width:100%;width:100%;left:0;right:0}
+  #comparar #vl-search-form .search-dates-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:start!important;margin:0 0 8px!important}
+  #comparar #vl-search-form .search-dates-row>.vl-field:last-child{grid-column:1/-1}
+  #comparar #vl-search-form .vl-cal-trigger,
+  #comparar #vl-search-form .search-dates-row .vl-control:not(.vl-calendar-native){box-sizing:border-box;min-width:0!important;width:100%!important;height:44px!important;min-height:44px!important;padding:8px 9px!important;border:1px solid #CBD6E2;border-radius:11px!important;background:#fff;color:#152B47;box-shadow:0 3px 8px #102C4B09;font-size:13px!important}
+  #comparar #vl-search-form .vl-cal-trigger{gap:5px;line-height:1.3}
+  #comparar #vl-search-form .vl-cal-trigger-copy{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #comparar #vl-search-form .vl-cal-trigger-icon{width:16px;height:16px;color:#087C68}
+  #comparar #vl-search-form .vl-cal-chevron{width:11px;height:11px}
+  #comparar #vl-search-form #sb-personas{font-size:16px!important}
+  #comparar #vl-search-ages{margin:8px 0!important;padding:8px 9px!important;border:1px solid #DFE8EF;border-radius:10px;background:#F2F7FA}
+  #comparar #vl-search-ages .vl-ages-head{margin-bottom:5px;gap:3px 10px}
+  #comparar #vl-search-ages .vl-age-item input{height:40px!important;min-height:40px!important;padding:6px 9px!important;font-size:16px!important}
+  #comparar #vl-search-form #sb-duracion-display{padding:7px 8px!important;margin:0 0 8px!important;font-size:12px!important}
+  #comparar #vl-search-form .sb-btn.vl-submit{width:100%!important;min-height:49px!important;border:1px solid #CFB36A!important;border-radius:14px!important;padding:10px 15px!important;background:linear-gradient(125deg,#168C75,#006653)!important;color:#fff!important;font-size:16px!important;font-weight:700;box-shadow:0 5px 14px #00665328!important;justify-content:center!important}
+  #comparar #vl-search-form .sb-btn.vl-submit:hover{transform:none}
+  #comparar #vl-search-form .sb-btn.vl-submit svg{width:20px;height:20px}
+  #comparar #vl-search-form .vl-place-input:focus,
+  #comparar #vl-search-form .vl-place-box.is-open .vl-place-input,
+  #comparar #vl-search-form .vl-cal-trigger:focus-visible,
+  #comparar #vl-search-form .vl-cal-trigger[aria-expanded="true"]{border-color:#008B73!important;box-shadow:0 0 0 3px #008B7322!important}
+  #comparar #vl-search-form .vl-place-input[aria-invalid="true"],#comparar #vl-search-form .vl-cal-trigger.vl-cal-error{border-color:#BB4C43!important}
+  #comparar #vl-search-form button:focus-visible,#comparar #vl-search-form select:focus-visible{outline:2px solid #008B73;outline-offset:2px}
+  .vl-whatsapp-float{width:43px!important;height:43px!important;right:max(7px,env(safe-area-inset-right))!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}
+  .vl-whatsapp-float svg{width:24px!important;height:24px!important}
+  html.vl-whatsapp-has-sticky .vl-whatsapp-float{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+}
+@media screen and (max-width:360px){
+  section#comparar.hero{padding-left:9px!important;padding-right:9px!important}
+  #comparar .search-box{padding:11px 9px!important}
+  #comparar .hero-inner>h1{font-size:27px!important}
+  #comparar #vl-search-form .search-dates-row{gap:6px!important}
+  #comparar #vl-search-form .vl-cal-trigger{padding:7px 6px!important;font-size:12px!important}
+}
+</style>
 </head>
 <body>
 <!-- HOME COMPARADOR PRINCIPAL · 2026-09-07 -->
