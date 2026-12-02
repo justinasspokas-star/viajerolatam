@@ -2570,7 +2570,11 @@ section#como-funciona.how{position:relative;isolation:isolate;overflow:hidden;ba
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.home-proof-strip .home-proof-item:hover{transform:translateY(-3px) rotate(0deg);border-color:#fff;box-shadow:0 7px 0 #A7B4CB45,0 16px 27px #0004}}
 @media(max-width:960px){.home-proof-strip .home-proof-inner{grid-template-columns:minmax(0,1fr);max-width:600px;gap:13px}.home-proof-strip .home-proof-inner>.home-proof-item:last-child{grid-column:auto;justify-self:stretch;width:auto;max-width:none}.home-proof-strip .home-proof-item{--vl-sticker-tilt:0deg!important;padding:13px 15px;min-height:98px;border-width:3px;border-radius:20px;gap:12px}.home-proof-strip .home-proof-check.vl-proof-sticker-art{width:80px;flex-basis:80px}.home-proof-strip .home-proof-item strong{font-size:16px;margin-bottom:4px}.home-proof-strip .home-proof-item span{font-size:13px}.home-proof-strip{padding:22px 18px 22px}.home-proof-strip .home-proof-links{text-align:center;margin-top:16px;padding:0}}
 @media(max-width:360px){.home-proof-strip{padding-left:12px;padding-right:12px}.home-proof-strip .home-proof-check.vl-proof-sticker-art{width:62px;flex-basis:62px}.home-proof-strip .home-proof-item{padding:12px 10px;gap:9px}.home-proof-strip .home-proof-item strong{font-size:15px}}
-@media(prefers-reduced-motion:no-preference){.home-proof-strip .home-proof-item.vl-proof-enter{animation:vlProofStickerEnter .68s cubic-bezier(.22,1,.36,1) var(--vl-proof-delay,0ms) both}@keyframes vlProofStickerEnter{from{opacity:0;transform:translateY(17px) rotate(var(--vl-sticker-tilt))}to{opacity:1;transform:translateY(0) rotate(var(--vl-sticker-tilt))}}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .home-proof-strip.vl-proof-motion-ready .home-proof-item:not(.vl-proof-seen){opacity:0;transform:translate3d(0,24px,0) rotate(var(--vl-sticker-tilt))}
+  .home-proof-strip.vl-proof-motion-ready .home-proof-item.vl-proof-enter{animation:vlProofStickerEnter .72s cubic-bezier(.22,1,.36,1) var(--vl-proof-delay,0ms) both}
+  @keyframes vlProofStickerEnter{from{opacity:0;transform:translate3d(0,24px,0) rotate(var(--vl-sticker-tilt))}to{opacity:1;transform:translate3d(0,0,0) rotate(var(--vl-sticker-tilt))}}
+}
 @media(prefers-reduced-motion:reduce){.home-proof-strip .home-proof-item{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
 </style>
 </head>
@@ -3363,19 +3367,41 @@ document.addEventListener('click', function(e){
 (function(){
   'use strict';
   var section=document.querySelector('.home-proof-strip');
-  if(!section||!('IntersectionObserver' in window)||!window.matchMedia||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!section||!('IntersectionObserver' in window)||!window.matchMedia)return;
+  var motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(motion.matches)return;
   var cards=Array.from(section.querySelectorAll('.home-proof-item'));
-  var observer=new IntersectionObserver(function(entries){
-    var entering=entries.filter(function(e){return e.isIntersecting;}).sort(function(a,b){return cards.indexOf(a.target)-cards.indexOf(b.target);});
-    entering.forEach(function(e,i){
-      var card=e.target;
-      observer.unobserve(card);
-      card.style.setProperty('--vl-proof-delay',(i*110)+'ms');
-      card.classList.add('vl-proof-enter');
-      card.addEventListener('animationend',function(){card.classList.remove('vl-proof-enter');card.style.removeProperty('--vl-proof-delay');},{once:true});
+  if(!cards.length)return;
+  var observer;
+  function clean(card){
+    card.classList.remove('vl-proof-enter');
+    card.style.removeProperty('--vl-proof-delay');
+  }
+  function restore(){
+    section.classList.remove('vl-proof-motion-ready');
+    if(observer)observer.disconnect();
+    cards.forEach(clean);
+  }
+  try{
+    observer=new IntersectionObserver(function(entries){
+      var entering=entries.filter(function(e){return e.isIntersecting;}).sort(function(a,b){return cards.indexOf(a.target)-cards.indexOf(b.target);});
+      entering.forEach(function(e,i){
+        var card=e.target;
+        card.style.setProperty('--vl-proof-delay',(i*140)+'ms');
+        card.classList.add('vl-proof-seen','vl-proof-enter');
+        observer.unobserve(card);
+      });
+    },{threshold:.12,rootMargin:'0px 0px -3% 0px'});
+    cards.forEach(function(card){
+      card.addEventListener('animationend',function(e){if(e.animationName==='vlProofStickerEnter')clean(card);});
+      observer.observe(card);
     });
-  },{threshold:.12});
-  cards.forEach(function(card){observer.observe(card);});
+    section.classList.add('vl-proof-motion-ready');
+  }catch(error){restore();return;}
+  window.addEventListener('pageshow',function(event){if(event.persisted)restore();});
+  function onMotionChange(){if(motion.matches)restore();}
+  if(motion.addEventListener)motion.addEventListener('change',onMotionChange);
+  else if(motion.addListener)motion.addListener(onMotionChange);
 })();
 </script>
 </body>
