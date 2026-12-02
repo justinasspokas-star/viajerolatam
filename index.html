@@ -2550,6 +2550,29 @@ section#como-funciona.how{position:relative;isolation:isolate;overflow:hidden;ba
 }
 @media(prefers-reduced-motion:reduce){#como-funciona .step-card{animation:none!important;opacity:1;transform:none!important}}
 </style>
+<style id="vl-home-proof-stickers-v1">
+/* Only the three trust cards: lightweight inline vector stickers, original copy retained. */
+.home-proof-strip{position:relative;isolation:isolate;overflow:hidden;padding:32px 5% 25px;background:radial-gradient(ellipse at 50% 0%,#1B305B 0%,#101B3B 48%,#0B1332 100%)!important;border-top:0;border-bottom:1px solid #15274B;box-shadow:none}
+.home-proof-strip::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 8% 23%,#C7E9E6 0 1px,transparent 2px),radial-gradient(circle at 89% 19%,#C7E9E6 0 1.5px,transparent 2.5px),radial-gradient(circle at 94% 80%,#A6D8E9 0 1px,transparent 2px),radial-gradient(ellipse at 15% 120%,#254B7555,transparent 48%),radial-gradient(ellipse at 85% -25%,#264B7955,transparent 45%)}
+.home-proof-strip .home-proof-inner{max-width:1180px;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.home-proof-strip .home-proof-item{--vl-sticker-tilt:-.8deg;position:relative;min-width:0;display:flex;align-items:center;gap:12px;padding:17px 15px;min-height:132px;background:linear-gradient(145deg,#FFF9EC,#F9ECD7);border:4px solid #fff;border-radius:23px;box-shadow:0 6px 0 #A7B4CB45,0 12px 25px #0003;transform:rotate(var(--vl-sticker-tilt));transition:transform .28s ease,box-shadow .28s ease}
+.home-proof-strip .home-proof-item:nth-child(2){--vl-sticker-tilt:0deg;background:linear-gradient(145deg,#F0FAFF,#DCEEF9)}
+.home-proof-strip .home-proof-item:nth-child(3){--vl-sticker-tilt:.8deg;background:linear-gradient(145deg,#F0FCF3,#DDF1E2)}
+.home-proof-strip .home-proof-item::after{content:"";position:absolute;inset:4px;border:1px solid #17385C18;border-radius:16px;pointer-events:none}
+.home-proof-strip .home-proof-item>div:last-child{min-width:0;flex:1}
+.home-proof-strip .home-proof-check.vl-proof-sticker-art{display:block;width:clamp(64px,7vw,100px);height:auto;aspect-ratio:1;flex:0 0 clamp(64px,7vw,100px);background:none;border-radius:0;filter:drop-shadow(0 3px 2px #142D4B22)}
+.home-proof-strip .vl-proof-sticker-art svg{display:block;width:100%;height:auto;overflow:visible}
+.home-proof-strip .home-proof-item strong{display:block;color:#102448;font-size:clamp(15px,1.35vw,18px);font-weight:800;line-height:1.28;margin:0 0 7px;letter-spacing:-.02em}
+.home-proof-strip .home-proof-item span{display:block;color:#40536C;font-size:13px;line-height:1.5}
+.home-proof-strip .home-proof-links{position:relative;text-align:center;margin:20px auto 0;color:#E3EDF8;font-size:14px;line-height:1.6}
+.home-proof-strip .home-proof-links a{color:#8CE3C9;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.home-proof-strip .home-proof-links a:focus-visible{outline:2px solid #8CE3C9;outline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.home-proof-strip .home-proof-item:hover{transform:translateY(-3px) rotate(0deg);border-color:#fff;box-shadow:0 7px 0 #A7B4CB45,0 16px 27px #0004}}
+@media(max-width:960px){.home-proof-strip .home-proof-inner{grid-template-columns:minmax(0,1fr);max-width:600px;gap:13px}.home-proof-strip .home-proof-inner>.home-proof-item:last-child{grid-column:auto;justify-self:stretch;width:auto;max-width:none}.home-proof-strip .home-proof-item{--vl-sticker-tilt:0deg!important;padding:13px 15px;min-height:98px;border-width:3px;border-radius:20px;gap:12px}.home-proof-strip .home-proof-check.vl-proof-sticker-art{width:80px;flex-basis:80px}.home-proof-strip .home-proof-item strong{font-size:16px;margin-bottom:4px}.home-proof-strip .home-proof-item span{font-size:13px}.home-proof-strip{padding:22px 18px 22px}.home-proof-strip .home-proof-links{text-align:center;margin-top:16px;padding:0}}
+@media(max-width:360px){.home-proof-strip{padding-left:12px;padding-right:12px}.home-proof-strip .home-proof-check.vl-proof-sticker-art{width:62px;flex-basis:62px}.home-proof-strip .home-proof-item{padding:12px 10px;gap:9px}.home-proof-strip .home-proof-item strong{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){.home-proof-strip .home-proof-item.vl-proof-enter{animation:vlProofStickerEnter .68s cubic-bezier(.22,1,.36,1) var(--vl-proof-delay,0ms) both}@keyframes vlProofStickerEnter{from{opacity:0;transform:translateY(17px) rotate(var(--vl-sticker-tilt))}to{opacity:1;transform:translateY(0) rotate(var(--vl-sticker-tilt))}}}
+@media(prefers-reduced-motion:reduce){.home-proof-strip .home-proof-item{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
+</style>
 </head>
 <body>
 <!-- HOME COMPARADOR PRINCIPAL · 2026-09-07 -->
@@ -2840,9 +2863,9 @@ Comparar gratis
 </section>
 <div aria-label="Por qué usar ViajeroLatam" class="home-proof-strip">
 <div class="home-proof-inner">
-<div class="home-proof-item"><div class="home-proof-check">✓</div><div><strong>Comparador independiente</strong><span>No emitimos pólizas ni somos una aseguradora.</span></div></div>
-<div class="home-proof-item"><div class="home-proof-check">✓</div><div><strong>Precio final en la web oficial</strong><span>Comprueba siempre cobertura, exclusiones y condiciones.</span></div></div>
-<div class="home-proof-item"><div class="home-proof-check">✓</div><div><strong>Metodología transparente</strong><span>Explicamos cómo elegimos y cómo podemos ganar dinero.</span></div></div>
+<div class="home-proof-item"><div class="home-proof-check vl-proof-sticker-art" aria-hidden="true"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><linearGradient id="vlProofSea" x2="0.8" y2="1"><stop stop-color="#65D6EA"/><stop offset="1" stop-color="#238AC4"/></linearGradient><linearGradient id="vlProofCompass" x2="0.8" y2="1"><stop stop-color="#32699D"/><stop offset="1" stop-color="#10264B"/></linearGradient></defs><g stroke="#fff" stroke-width="10" stroke-linejoin="round"><path d="M25 25 54 15 78 28 111 19 105 85 77 96 53 83 21 94Z" fill="#fff"/><path d="M79 12C65 12 61 26 67 35L79 51 92 34C99 24 93 12 79 12Z" fill="#fff"/><circle cx="49" cy="82" r="36" fill="#fff"/></g><path d="M25 25 54 15 78 28 111 19 105 85 77 96 53 83 21 94Z" fill="#BCECF3" stroke="#17385C" stroke-width="3" stroke-linejoin="round"/><path d="m54 17-1 65m25-54-1 67" stroke="#fff" stroke-width="2"/><path d="m27 30 18-7 9 10 13-3 10 10-10 14-15-2-9 13-17-2zm62 14 18-7-3 37-17 10-7-15z" fill="#6DBF91"/><path d="m30 47 17 10 14-5 17 12 21-7" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/><path d="M79 12C65 12 61 26 67 35L79 51 92 34C99 24 93 12 79 12Z" fill="#EF665B" stroke="#17385C" stroke-width="3"/><circle cx="79" cy="25" r="5" fill="#fff"/><circle cx="49" cy="82" r="35" fill="url(#vlProofSea)" stroke="#17385C" stroke-width="3"/><circle cx="49" cy="82" r="28" fill="url(#vlProofCompass)" stroke="#E4F6F5" stroke-width="2"/><g stroke="#B6E9F0" stroke-width="2" stroke-linecap="round"><path d="M49 58v7m0 34v7M25 82h7m34 0h7"/><path d="m32 65 4 4m26 26 4 4m0-34-4 4M36 95l-4 4"/></g><path d="m67 65-10 24-25 11 11-25Z" fill="#F36D60" stroke="#fff" stroke-width="1.5"/><path d="m67 65-18 17-17 18 11-25Z" fill="#F9F4DF"/><circle cx="49" cy="82" r="4" fill="#EAC66A"/><path d="M18 45 12 36m0 20-8-2" stroke="#E6AD3B" stroke-width="4" stroke-linecap="round"/></svg></div><div><strong>Comparador independiente</strong><span>No emitimos pólizas ni somos una aseguradora.</span></div></div>
+<div class="home-proof-item"><div class="home-proof-check vl-proof-sticker-art" aria-hidden="true"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><linearGradient id="vlProofLaptop" x2="1" y2="1"><stop stop-color="#479AD7"/><stop offset="1" stop-color="#1B4D88"/></linearGradient><linearGradient id="vlProofTag" x2="0" y2="1"><stop stop-color="#FFE7A0"/><stop offset="1" stop-color="#F6B942"/></linearGradient></defs><g stroke="#fff" stroke-width="11" stroke-linejoin="round"><rect x="14" y="21" width="91" height="66" rx="8" fill="#fff"/><path d="M15 83h89l15 19q2 6-7 6H8q-8 0-5-6Z" fill="#fff"/><path d="m95 62 23 14 4 31-31 6-17-26Z" fill="#fff"/></g><rect x="14" y="21" width="91" height="66" rx="8" fill="url(#vlProofLaptop)" stroke="#132A50" stroke-width="3"/><rect x="21" y="28" width="77" height="50" rx="3" fill="#F5FCFF"/><path d="M21 31q0-3 3-3h71q3 0 3 3v10H21Z" fill="#29B99D"/><g fill="#F2FFFE"><circle cx="27" cy="35" r="2"/><circle cx="33" cy="35" r="2"/><circle cx="39" cy="35" r="2"/></g><rect x="34" y="51" width="16" height="16" rx="3" fill="#24B78B"/><path d="M38 52v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#14816C" stroke-width="3"/><path d="m38 59 3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 54h32m-32 8h23m-23 8h28" stroke="#93B6CF" stroke-width="3" stroke-linecap="round"/><path d="M15 83h89l15 19q2 6-7 6H8q-8 0-5-6Z" fill="#3B83BD" stroke="#132A50" stroke-width="3" stroke-linejoin="round"/><path d="M22 88h68l8 10H14Z" fill="#183D69"/><path d="M40 100h36" stroke="#8BD3E3" stroke-width="3" stroke-linecap="round"/><path d="m95 62 23 14 4 31-31 6-17-26Z" fill="url(#vlProofTag)" stroke="#132A50" stroke-width="3" stroke-linejoin="round"/><circle cx="97" cy="72" r="4" fill="#fff" stroke="#132A50" stroke-width="2"/><path d="M97 70q-10-25 7-25 10 1 2 17" fill="none" stroke="#17385C" stroke-width="3" stroke-linecap="round"/><path d="M111 87q-11-8-17 4t12 12M92 92h15m-16 5h14" fill="none" stroke="#132A50" stroke-width="3" stroke-linecap="round"/><path d="m9 15-5-7m12 4 1-8" stroke="#E6AD3B" stroke-width="4" stroke-linecap="round"/></svg></div><div><strong>Precio final en la web oficial</strong><span>Comprueba siempre cobertura, exclusiones y condiciones.</span></div></div>
+<div class="home-proof-item"><div class="home-proof-check vl-proof-sticker-art" aria-hidden="true"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><linearGradient id="vlProofGlass" x2="1" y2="1"><stop stop-color="#E8FAFF"/><stop offset="1" stop-color="#7CCCEB"/></linearGradient><linearGradient id="vlProofBoard" x2="1" y2="1"><stop stop-color="#63B8E3"/><stop offset="1" stop-color="#32699D"/></linearGradient></defs><g stroke="#fff" stroke-width="11" stroke-linejoin="round"><rect x="17" y="19" width="77" height="94" rx="9" fill="#fff"/><path d="M39 18V11h10a7 7 0 0 1 14 0h10v16H39Z" fill="#fff"/><path d="m96 88 23 22-9 9-23-23" fill="#fff"/><circle cx="79" cy="78" r="24" fill="#fff"/></g><rect x="17" y="19" width="77" height="94" rx="9" fill="url(#vlProofBoard)" stroke="#17385C" stroke-width="3"/><rect x="24" y="27" width="63" height="78" rx="3" fill="#F9FEFF"/><path d="M39 18V11h10a7 7 0 0 1 14 0h10v16H39Z" fill="#86CBEA" stroke="#17385C" stroke-width="3" stroke-linejoin="round"/><circle cx="56" cy="12" r="2.5" fill="#17385C"/><g fill="#26B58E"><rect x="32" y="38" width="14" height="14" rx="3"/><rect x="32" y="59" width="14" height="14" rx="3"/><rect x="32" y="80" width="14" height="14" rx="3"/></g><g stroke="#fff" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m35 45 3 3 5-6m-8 24 3 3 5-6m-8 24 3 3 5-6"/></g><path d="M52 42h25m-25 7h17m-17 14h25m-25 7h14m-14 14h22m-22 7h16" stroke="#84ABC4" stroke-width="3" stroke-linecap="round"/><path d="m96 88 23 22q3 3-1 7l-4 4q-3 2-6-1L87 96Z" fill="#F6C75B" stroke="#17385C" stroke-width="3"/><circle cx="79" cy="78" r="25" fill="#2C79B1" stroke="#17385C" stroke-width="3"/><circle cx="79" cy="78" r="19" fill="url(#vlProofGlass)" stroke="#C7F3F4" stroke-width="2"/><path d="M65 76q2-9 10-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M99 19 109 10m-7 22 12-1" stroke="#25B89A" stroke-width="4" stroke-linecap="round"/></svg></div><div><strong>Metodología transparente</strong><span>Explicamos cómo elegimos y cómo podemos ganar dinero.</span></div></div>
 </div>
 <div class="home-proof-links">Consulta <a href="/como-elegimos/">cómo comparamos</a>.</div>
 </div>
@@ -3334,6 +3357,25 @@ document.addEventListener('click', function(e){
   function restore(){if(motion.matches){observer.disconnect();grid.classList.remove('vl-how-motion-ready');cards.forEach(function(card){card.classList.remove('vl-how-enter');card.style.removeProperty('--vl-how-delay');});}}
   if(motion.addEventListener)motion.addEventListener('change',restore);
   else if(motion.addListener)motion.addListener(restore);
+})();
+</script>
+<script id="vl-home-proof-sticker-motion">
+(function(){
+  'use strict';
+  var section=document.querySelector('.home-proof-strip');
+  if(!section||!('IntersectionObserver' in window)||!window.matchMedia||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cards=Array.from(section.querySelectorAll('.home-proof-item'));
+  var observer=new IntersectionObserver(function(entries){
+    var entering=entries.filter(function(e){return e.isIntersecting;}).sort(function(a,b){return cards.indexOf(a.target)-cards.indexOf(b.target);});
+    entering.forEach(function(e,i){
+      var card=e.target;
+      observer.unobserve(card);
+      card.style.setProperty('--vl-proof-delay',(i*110)+'ms');
+      card.classList.add('vl-proof-enter');
+      card.addEventListener('animationend',function(){card.classList.remove('vl-proof-enter');card.style.removeProperty('--vl-proof-delay');},{once:true});
+    });
+  },{threshold:.12});
+  cards.forEach(function(card){observer.observe(card);});
 })();
 </script>
 </body>
