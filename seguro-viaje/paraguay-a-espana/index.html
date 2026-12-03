@@ -135,6 +135,41 @@ body{padding-bottom:68px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="preload" as="image" href="/assets/paraguay-espana-hero.webp" type="image/webp">
+<style id="py-cartoon-responsive">
+/* Illustrated route hero, following Mexico–Spain; all other sections unchanged. */
+header.hero{background:#EAF8F6;color:#0B1F3A}
+header.hero .hero-inner>div:first-child{min-width:0}
+header.hero .breadcrumbs,header.hero .breadcrumbs a{color:#36546c}
+header.hero .eyebrow{color:#07584F;background:#F7FFFD;border:1px solid #ABDAD2;border-radius:999px;padding:7px 13px;letter-spacing:normal}
+header.hero h1{color:#0B1F3A}
+header.hero .hero-inner>div:first-child>p{color:#183750;font-weight:600;line-height:1.55}
+header.hero .btn-outline{background:#fff;color:#0B1F3A!important;border-color:#8EAFB0}
+header.hero .btn-outline:hover{background:#EAF8F6}
+header.hero .hero-panel{background:#fff;border:1px solid #dfe8ee;box-shadow:0 12px 36px rgba(11,31,58,.12)}
+header.hero .hero-panel h2{color:#0B1F3A}
+header.hero .hero-panel li{color:#536c7f}
+header.hero .hero-panel li::before{color:#047b6d}
+@media(min-width:901px){
+  header.hero .hero-inner{width:min(1480px,92%);padding:28px 0 32px;grid-template-columns:minmax(0,1fr) clamp(280px,24vw,340px);gap:24px;align-items:center}
+  header.hero .hero-inner>div:first-child{display:flex;flex-direction:column;justify-content:center;min-height:440px;padding:32px 38% 32px 30px;border-radius:26px;overflow:hidden;background-color:#C8EBF3;background-image:linear-gradient(90deg,rgba(239,252,250,.98) 0%,rgba(239,252,250,.95) 28%,rgba(239,252,250,.85) 45%,rgba(239,252,250,.23) 60%,transparent 72%),url('/assets/paraguay-espana-hero.webp');background-repeat:no-repeat;background-size:cover,cover;background-position:center,center}
+  header.hero .eyebrow{align-self:flex-start}
+  header.hero h1{font-size:clamp(32px,3.2vw,48px);line-height:1.09;overflow-wrap:break-word}
+  header.hero .hero-inner>div:first-child>p{font-size:clamp(14px,1.3vw,16px)}
+  header.hero .actions{gap:9px;margin-top:12px}
+  header.hero .actions .btn{font-size:13px;padding:12px 16px;min-height:46px;white-space:normal}
+}
+@media(min-width:901px) and (max-width:1100px){
+  header.hero .hero-inner{grid-template-columns:minmax(0,1fr);gap:18px}
+  header.hero .hero-inner>div:first-child{min-height:410px;padding:28px 40% 28px 28px}
+  header.hero .hero-panel{width:100%;max-width:530px;justify-self:center}
+}
+@media(max-width:900px){
+  header.hero{background-color:#EAF8F6;background-image:linear-gradient(to bottom,transparent 0%,transparent 65%,#EAF8F6 100%),url('/assets/paraguay-espana-hero.webp');background-size:100% clamp(170px,56.3vw,506px),100% auto;background-position:top center,top center;background-repeat:no-repeat}
+  header.hero .hero-inner{padding:clamp(145px,49vw,440px) 0 24px;grid-template-columns:minmax(0,1fr)}
+  header.hero .hero-inner>div:first-child>p{font-size:15px;line-height:1.6}
+}
+</style>
 </head>
 <body>
 <nav class="site-nav" aria-label="Navegación principal">
