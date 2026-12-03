@@ -190,6 +190,38 @@ main > .vl-intent-links{margin-top:22px!important;}
 .hero-card .hero-price{font-size:clamp(25px,3vw,34px);line-height:1.15}.hero-card .mx-hero-note{color:var(--muted);font-size:13px;line-height:1.5;margin:8px 0}.mx-quote-form fieldset{border:0;min-width:0;margin:0 0 12px}.mx-quote-form legend{font-size:13px;font-weight:800;margin-bottom:8px}.mx-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.mx-days label{position:relative;cursor:pointer;min-width:0}.mx-days input{position:absolute;opacity:0;width:1px;height:1px}.mx-days span{display:block;text-align:center;padding:10px 4px;border:1px solid var(--border);border-radius:12px;font-size:13px;font-weight:800;background:#fff}.mx-days input:checked+span{background:#EAF5F2;border-color:#007E6A;color:#005E50}.mx-days input:focus-visible+span{outline:2px solid var(--navy);outline-offset:3px}.mx-quote-form button{width:100%;font:inherit;font-weight:900;min-height:48px}.mx-price-grid,.mx-provider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.mx-price-card,.mx-provider-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:17px;border-radius:18px;background:#F7FAFD;border:1px solid var(--border)}.mx-price-featured{background:#EAF5F2;border-color:#007E6A}.mx-price-amount{font-size:clamp(21px,3vw,30px);font-weight:900;line-height:1.2;overflow-wrap:anywhere}.mx-price-eur,.mx-price-note{font-size:12px;color:var(--muted)}.mx-price-card .btn,.mx-provider-card .btn{font-size:13px;min-height:44px;padding:10px 8px;text-align:center;margin-top:auto}.mx-provider-card h3{margin:0}.mx-provider-card img{width:120px;max-width:100%;height:44px;object-fit:contain;object-position:left}.mx-provider-card p{font-size:14px}.mx-provider-guide{font-size:12px;font-weight:800}.mx-faq-list{display:grid;gap:9px}.mx-faq{background:#F7FAFD;border:1px solid var(--border);border-radius:14px}.mx-faq summary{padding:14px;cursor:pointer;font-weight:800;line-height:1.45}.mx-faq-answer{padding:0 14px 12px}.mx-faq-answer p{margin:0}html{scroll-padding-top:90px}.hero-inner>*{min-width:0}.vl-intent-links{grid-column:1/-1;width:100%}article a{overflow-wrap:anywhere}
 @media(max-width:900px){.hero-card{display:block;padding:18px;border-radius:20px}.hero-inner{grid-template-columns:minmax(0,1fr);gap:20px}.hero{padding:30px 16px}.hero h1{font-size:clamp(32px,8.5vw,46px);line-height:1.1}.hero p{font-size:15px}.hero .btn-row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.hero-list{gap:4px;margin:10px 0}.hero-list li{margin:4px 0}.mobile-sticky{bottom:calc(14px + env(safe-area-inset-bottom))}section,.box{padding:18px;border-radius:19px}h2{font-size:clamp(25px,6.4vw,32px)}.mx-price-card{padding:13px 10px}.mx-price-card .btn{font-size:12px}.mx-provider-grid{grid-template-columns:minmax(0,1fr)}.btn{max-width:100%;white-space:normal;text-align:center}}
 </style>
+<link rel="preload" as="image" href="/assets/mexico-espana-hero.webp" type="image/webp">
+<style id="mx-cartoon-responsive">
+/* Hero de México: imagen independiente del comparador, como en la ruta de Perú. */
+header.hero{background:#EAF8F6;color:#0B1F3A}
+header.hero .hero-inner>div:first-child{min-width:0}
+header.hero h1{color:#0B1F3A}
+header.hero h1 em{color:#006B60}
+header.hero .hero-inner>div:first-child>p{color:#183750;font-weight:600;line-height:1.55}
+header.hero .eyebrow{color:#07584F;background:#F7FFFD;border-color:#ABDAD2}
+header.hero .hero-inner>div:first-child .btn-secondary{color:#0B1F3A;background:#fff;border-color:#8EAFB0}
+header.hero .hero-inner>div:first-child .btn-secondary:hover{background:#EAF8F6;color:#07584F}
+@media(min-width:901px){
+  header.hero{padding:28px 4% 32px}
+  header.hero .hero-inner{max-width:1480px;grid-template-columns:minmax(0,1fr) clamp(300px,24vw,360px);gap:24px;align-items:center}
+  header.hero .hero-inner>div:first-child{display:flex;flex-direction:column;justify-content:center;min-height:440px;padding:34px 40% 34px 32px;border-radius:26px;overflow:hidden;background-color:#C8EBF3;background-image:linear-gradient(90deg,rgba(239,252,250,.98) 0%,rgba(239,252,250,.95) 28%,rgba(239,252,250,.85) 45%,rgba(239,252,250,.23) 56%,transparent 65%),url('/assets/mexico-espana-hero.webp');background-repeat:no-repeat;background-size:cover,cover;background-position:center,right center}
+  header.hero .eyebrow{align-self:flex-start;margin-bottom:14px}
+  header.hero h1{font-size:clamp(34px,3.8vw,60px);line-height:1.04}
+  header.hero .hero-inner>div:first-child>p{font-size:clamp(15px,1.3vw,18px)}
+  header.hero .btn-row{gap:9px}
+  header.hero .hero-inner>div:first-child .btn{font-size:13px;padding:12px 16px;min-height:46px;white-space:normal;text-align:center}
+}
+@media(min-width:901px) and (max-width:1100px){
+  header.hero .hero-inner{grid-template-columns:minmax(0,1fr);gap:18px}
+  header.hero .hero-inner>div:first-child{min-height:410px;padding:28px 40% 28px 28px}
+  header.hero .hero-card{width:100%;max-width:530px;justify-self:center}
+}
+@media(max-width:900px){
+  header.hero{padding:0 16px 24px;background-color:#EAF8F6;background-image:linear-gradient(to bottom,transparent 0%,transparent 65%,#EAF8F6 100%),url('/assets/mexico-espana-hero.webp');background-size:100% clamp(170px,56.3vw,450px),100% auto;background-position:top center,top center;background-repeat:no-repeat}
+  header.hero .hero-inner{padding-top:clamp(145px,47vw,370px)}
+  header.hero .hero-inner>div:first-child>p{font-size:15px;line-height:1.6}
+}
+</style>
 </head>
 <body>
 <nav>
