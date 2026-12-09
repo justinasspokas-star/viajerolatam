@@ -476,20 +476,20 @@ img, video, iframe, svg {
 <link href="/site.webmanifest" rel="manifest"/>
 <meta content="#0B1F3A" name="theme-color"/>
 <title>Comparar seguros de viaje para España y Schengen | ViajeroLatam</title>
-<meta content="Compara seguros de viaje para España y Europa. Revisa precio, cobertura médica, repatriación, equipaje y condiciones de IATI, Intermundial, AXA, Chapka y Assist 365." name="description"/>
+<meta content="Compara seguros de viaje para España y Europa. Revisa precio, cobertura médica, repatriación, equipaje y condiciones de IATI, Intermundial, AXA, Chapka, Assist 365 y Assist Card." name="description"/>
 <meta content="noindex, follow" name="robots"/>
 <link href="https://viajerolatam.com/resultados/" rel="canonical"/>
 <!-- Open Graph -->
 <meta content="website" property="og:type"/>
 <meta content="https://viajerolatam.com/resultados/" property="og:url"/>
 <meta content="Comparar seguros de viaje para España y Schengen | ViajeroLatam" property="og:title"/>
-<meta content="Compara seguros de viaje para España y Europa. Revisa precio, cobertura médica, repatriación, equipaje y condiciones de IATI, Intermundial, AXA, Chapka y Assist 365." property="og:description"/>
+<meta content="Compara seguros de viaje para España y Europa. Revisa precio, cobertura médica, repatriación, equipaje y condiciones de IATI, Intermundial, AXA, Chapka, Assist 365 y Assist Card." property="og:description"/>
 <meta content="https://viajerolatam.com/og-mochila-viajerolatam.png?v=2" property="og:image"/>
 <meta content="ViajeroLatam" property="og:site_name"/>
 <!-- Twitter Card -->
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Comparar seguros de viaje para España y Schengen | ViajeroLatam" name="twitter:title"/>
-<meta content="Compara seguros de viaje para España y Europa. Revisa precio, cobertura médica, repatriación, equipaje y condiciones de IATI, Intermundial, AXA, Chapka y Assist 365." name="twitter:description"/>
+<meta content="Compara seguros de viaje para España y Europa. Revisa precio, cobertura médica, repatriación, equipaje y condiciones de IATI, Intermundial, AXA, Chapka, Assist 365 y Assist Card." name="twitter:description"/>
 <meta content="https://viajerolatam.com/og-mochila-viajerolatam.png?v=2" name="twitter:image"/>
 <!-- Schema: página de comparación dinámica (sin valoraciones ni precios estructurados no verificables) -->
 <script type="application/ld+json">
@@ -2555,6 +2555,7 @@ const DATA = [
   {id:5,key:'axa',logo:'AX',logoColor:'#EEF2FF',logoText:'#1B3A8A',logoUrl:'/assets/axa-logo-oficial.png',logoAlt:'AXA Assistance',name:'AXA',guideUrl:'/seguros/axa/',ctaUrl:'https://clk.tradedoubler.com/click?p=343758&a=3485639'},
   {id:6,key:'chapka',logo:'CH',logoColor:'#FFFFFF',logoText:'#37344F',logoUrl:'/assets/chapka-logo-oficial.png',logoAlt:'Chapka',name:'Chapka',guideUrl:'',ctaUrl:'https://www.chapkadirect.es/index.php?action=produit&id=930&app=ViajeroLATAM'},
   {id:7,key:'assist365',logo:'365',logoColor:'#FFFFFF',logoText:'#3C63C3',logoUrl:'/assets/assist365-logo-oficial.png',logoAlt:'Assist 365',name:'Assist 365',guideUrl:'',ctaUrl:'https://assist-365.com?voucher=VIAJEROLATAM'},
+  {id:10,key:'assistcard',logo:'AC',logoColor:'#FFFFFF',logoText:'#C52D35',logoUrl:'/assets/assist-card-logo.webp',logoAlt:'Assist Card',name:'Assist Card',guideUrl:'',ctaUrl:'https://www.awin1.com/cread.php?awinmid=120874&awinaffid=3123928'},
   {id:8,key:'ergo',logo:'ERGO',logoColor:'#FFFFFF',logoText:'#A32630',logoUrl:'/assets/ergo-logo-oficial.webp',logoAlt:'ERGO Seguros de Viaje',name:'ERGO',guideUrl:'',ctaUrl:'https://www.awin1.com/cread.php?awinmid=114654&awinaffid=3123928'},
   {id:9,key:'fit2trip',logo:'F2T',logoColor:'#FFFFFF',logoText:'#447BAF',logoUrl:'/assets/fit2trip-logo-oficial.webp',logoAlt:'Fit2Trip',name:'Fit2Trip',guideUrl:'',ctaUrl:'https://clk.tradedoubler.com/click?p=362997&a=3485639'}
 ];
@@ -3039,6 +3040,7 @@ function isAxaSchengenUsUkRate(){
   return SCHENGEN_ROUTE_COUNTRIES.has(normalizedOrigin()) && ['us','usa','eeuu','estados-unidos','estados unidos','gb','uk','reino-unido','reino unido','united-kingdom'].includes(target);
 }
 function fixedOrientativeRate(key){
+  if(key==='assistcard') return fixedOrientativeRate('assist365');
   if(key==='axa' && isAxaSchengenUsUkRate()) return 7;
   if(key==='ergo'){
     const country=String(window.currentSearchDestinationCountry||'').toLowerCase();
@@ -3203,6 +3205,7 @@ function resultUSDApproxMarkup(eurAmount,forMatrix){
     : '<div class="trip-origin-price">Conversión USD temporalmente no disponible <span>Consulta el total orientativo en euros</span></div>';
 }
 function resultTotalEUR(key){
+  if(key==='assistcard') return resultTotalEUR('assist365');
   if(key==='axa' && isAxaSchengenUsUkRate()) return fixedOrientativeRate(key)*resultTripDays()*resultTripPeople();
   if(key==='fit2trip') return resultTotalEUR('intermundial');
   if((key==='iati'||key==='intermundial') && isUsToSchengenRoute())
@@ -3336,6 +3339,7 @@ function isExtendedNonSchengenSelection(){
     (raw==='europa-no-schengen'||raw==='europa'||raw==='asia');
 }
 function providerVisible(d){
+  if(d && d.key==='assistcard') return providerVisible(DATA.find(p=>p.key==='assist365'));
   if(d && d.key==='axa' && isAxaSchengenUsUkRate()) return true;
   if(d && d.key==='fit2trip') return normalizedOrigin()==='es';
   // ERGO: referencia editorial visible para cualquier origen y destino.
@@ -3543,6 +3547,16 @@ function providerProfile(d){
     }
     return {plan:'Totaltravel',eligible:true,eligibility:'Disponible para residentes en España',medica:'Hasta 5.000.000 €',repatriacion:'Ilimitada',franquicia:'Sin franquicia médica',cancelacion:'Hasta 5.000 € · opcional',equipaje:'Hasta 2.500 €',demora:'Según condiciones',tele:true,aventura:false,cancel:true,baggage:true,publicRate:1.85,coverageRank:92,bestFor:'Residentes en España que buscan cobertura médica alta, equipaje, asistencia digital y cancelación disponible.',caution:'Para residentes en España mantenemos Totaltravel. El precio y las garantías exactas dependen de la modalidad elegida.',source:'Intermundial Totaltravel · web oficial · revisión 31/08/2026'};
   }
+  if(d.key==='assistcard'){
+    return {plan:'Assist Card · modalidad a confirmar',eligible:false,reviewable:true,
+      eligibility:'Confirma residencia, destino y duración con Assist Card',
+      medica:'Según modalidad',repatriacion:'Consultar condiciones',franquicia:'Consultar condiciones',
+      cancelacion:'Según modalidad',equipaje:'Según modalidad',demora:'Según condiciones',
+      tele:false,aventura:false,cancel:false,baggage:false,publicRate:null,coverageRank:0,
+      bestFor:'Viajeros desde LATAM que quieren comparar otra opción de asistencia internacional.',
+      caution:'Estimación comparativa basada en Assist 365, no cotización ni tarifa de Assist Card. Confirma la modalidad, coberturas, elegibilidad y precio final directamente con Assist Card.',
+      source:'Estimación editorial ViajeroLatam basada en Assist 365 · 09/12/2026'};
+  }
   if(d.key==='assist365'){
     if(isAssist365LatamUsRoute())return {
       plan:'Assist 365 · Estados Unidos',
@@ -3624,6 +3638,7 @@ function trackContract(name, plan){
     if(low.indexOf('inter') !== -1) gtag('event','click_affiliate_intermundial',{event_category:'affiliate',event_label:plan,page_location:window.location.href});
     if(low.indexOf('axa') !== -1) gtag('event','click_affiliate_axa',{event_category:'affiliate',event_label:plan,page_location:window.location.href});
     if(low==='fit2trip') gtag('event','click_affiliate_fit2trip',{event_category:'affiliate',affiliate_partner:'fit2trip',event_label:plan,page_location:window.location.href});
+    if(low==='assist card') gtag('event','click_affiliate_assistcard',{event_category:'affiliate',affiliate_partner:'assistcard',event_label:plan,page_location:window.location.href});
     if(low==='ergo') gtag('event','click_affiliate_ergo',{event_category:'affiliate',affiliate_partner:'ergo',event_label:plan,page_location:window.location.href});
     if(low.indexOf('chapka') !== -1) gtag('event','click_affiliate_chapka',{event_category:'affiliate',event_label:plan,affiliate_product:plan,page_location:window.location.href});
     if(low.indexOf('assist 365') !== -1 || low.indexOf('assist365') !== -1) gtag('event','click_affiliate_assist365',{event_category:'affiliate',event_label:plan,affiliate_product:plan,coupon:'VIAJEROLATAM',page_location:window.location.href});
@@ -3659,7 +3674,7 @@ function renderCard(d){
   const unavailable=!p.eligible&&!pending;
   const pill=(txt,cls='cpill-navy')=>`<span class="cpill ${cls}">${txt}</span>`;
   const pills=[
-    d.key==='ergo'?pill('Coberturas de referencia · Select','cpill-navy'):pill(p.medica,'cpill-green'),
+    d.key==='assistcard'?pill('Coberturas por confirmar','cpill-navy'):d.key==='ergo'?pill('Coberturas de referencia · Select','cpill-navy'):pill(p.medica,'cpill-green'),
     p.franquicia.toLowerCase().includes('sin franquicia')?pill('Sin franquicia','cpill-green'):'',
     p.tele?pill('Asistencia digital','cpill-navy'):'',
     p.cancel?pill('Cancelación disponible','cpill-amber'):''
@@ -3679,6 +3694,9 @@ function renderCard(d){
     : '<div class="trip-origin-price">Equivalencia local no disponible <span>Consulta el precio en euros</span></div>';
   const destDaily=resultFormatCurrencyFromEUR(fixedRate,destCur);
   let price=`<div class="public-price-label">Total orientativo · ${resultTripLabel()}</div><div class="public-price">≈ ${destTotal} <small>moneda de referencia · total viaje</small></div>${originPriceMarkup}<div class="public-price-sub">${destDaily}/persona/día × ${resultTripDays()} día${resultTripDays()===1?'':'s'} × ${resultTripPeople()} viajero${resultTripPeople()===1?'':'s'}. Estimación ViajeroLatam; confirma el precio final con el proveedor.</div>`;
+  if(d.key==='assistcard'){
+    price=`<div class="public-price-label">Assist Card · ${resultTripLabel()}</div><div class="public-price">≈ ${destTotal} <small>total orientativo del viaje</small></div>${originPriceMarkup}<div class="public-price-sub"><strong>≈ ${destDaily}/persona/día</strong> de media. Estimación comparativa basada en Assist 365, no cotización de Assist Card. Confirma residencia, coberturas y precio final con Assist Card.</div>`;
+  }
   if(d.key==='fit2trip'){
     price=`<div class="public-price-label">Total orientativo · ${resultTripLabel()}</div><div class="public-price">≈ ${euroFixed(totalEUR)} € <small>total del viaje</small></div>${destCur!=='EUR'?`<div class="trip-origin-price">≈ ${destTotal} <span>moneda de destino</span></div>`:''}<div class="public-price-sub"><strong>≈ ${euroFixed(fixedRate)} €/persona/día</strong> de media. Estimación comparativa basada en InterMundial; no es una cotización de Fit2Trip ni una tarifa asociada al plan Estándar.</div>`;
   }
@@ -3777,7 +3795,7 @@ function renderCard(d){
       : `<div class="availability-note ok">✓ ${p.eligibility}</div>`;
   const cta=unavailable
     ? `<a class="btn-contract disabled" aria-disabled="true">No disponible para este origen</a>`
-    : `<a class="btn-contract" href="${escAttr(providerCtaUrl(d))}" target="_blank" rel="nofollow sponsored noopener" onclick="trackContract('${escJs(d.name)}','${escJs(p.plan)}')">${d.key==='fit2trip'?'Ver precio en Fit2Trip →':d.key==='ergo'?'Ver precio en ERGO →':d.key==='assist365'?'Ver precio en Assist 365 →':(d.key==='iati'&&isUsToSchengenRoute())?'Ver precio en IATI Seguros →':(d.key==='intermundial'&&isUsToSchengenRoute())?'Ver precio en InterMundial →':pending?'Consultar si admite tu residencia en '+d.name+' →':(isSchengenToSchengenRoute()||((d.key==='intermundial'||d.key==='axa')&&isSchengenToUs()))?'Confirmar precio y elegibilidad en '+d.name+' →':'Ver precio en '+d.name+' →'}</a>`;
+    : `<a class="btn-contract" href="${escAttr(providerCtaUrl(d))}" target="_blank" rel="nofollow sponsored noopener" onclick="trackContract('${escJs(d.name)}','${escJs(p.plan)}')">${d.key==='fit2trip'?'Ver precio en Fit2Trip →':d.key==='ergo'?'Ver precio en ERGO →':d.key==='assist365'?'Ver precio en Assist 365 →':d.key==='assistcard'?'Ver precio en Assist Card →':(d.key==='iati'&&isUsToSchengenRoute())?'Ver precio en IATI Seguros →':(d.key==='intermundial'&&isUsToSchengenRoute())?'Ver precio en InterMundial →':pending?'Consultar si admite tu residencia en '+d.name+' →':(isSchengenToSchengenRoute()||((d.key==='intermundial'||d.key==='axa')&&isSchengenToUs()))?'Confirmar precio y elegibilidad en '+d.name+' →':'Ver precio en '+d.name+' →'}</a>`;
   const isBestseller=d.key==='intermundial';
   return `<div class="card ${unavailable?'unavailable':''}${isBestseller?' vl-bestseller-card':''}" id="card-${d.id}">
     ${isBestseller?'<div class="vl-bestseller-label"><span aria-hidden="true">★</span> Opción más vendida</div>':''}
@@ -3804,14 +3822,14 @@ function renderCard(d){
     </div>
     <div class="card-details" id="det-${d.id}">
       <div class="details-grid">
-        <div class="detail-item"><div class="detail-label">Gastos médicos</div><div class="detail-val">${p.medica}</div><div class="detail-sub">${d.key==='ergo'?'Referencia publicada; consulta modalidad y ámbito':'Límite publicado para la modalidad mostrada'}</div></div>
+        <div class="detail-item"><div class="detail-label">Gastos médicos</div><div class="detail-val">${p.medica}</div><div class="detail-sub">${d.key==='assistcard'?'Cobertura por confirmar con Assist Card':d.key==='ergo'?'Referencia publicada; consulta modalidad y ámbito':'Límite publicado para la modalidad mostrada'}</div></div>
         <div class="detail-item"><div class="detail-label">Repatriación</div><div class="detail-val">${p.repatriacion}</div><div class="detail-sub">Sujeta a condiciones de la póliza</div></div>
         <div class="detail-item"><div class="detail-label">Franquicia</div><div class="detail-val">${p.franquicia}</div><div class="detail-sub">Revisa exclusiones y supuestos · <a href="/blog/franquicia-medica-seguro-viaje/" aria-label="Entender qué es la franquicia médica">¿Qué significa?</a></div></div>
         <div class="detail-item"><div class="detail-label">Cancelación</div><div class="detail-val">${p.cancelacion}</div><div class="detail-sub">Puede ser opcional o exigir contratación temprana</div></div>
         <div class="detail-item"><div class="detail-label">Equipaje</div><div class="detail-val">${p.equipaje}</div><div class="detail-sub">Límites y sublímites dependen del plan</div></div>
         <div class="detail-item"><div class="detail-label">Elegibilidad</div><div class="detail-val">${p.reviewable?'Por confirmar con la aseguradora':p.eligible?'Compatible con origen seleccionado':'No compatible según oferta enlazada'}</div><div class="detail-sub">Confirma país de residencia real antes de pagar</div></div>
       </div>
-      <div class="detail-source">Fuente de comparación: ${p.source}. Revisión ViajeroLatam: ${(d.key==='ergo'||d.key==='fit2trip')?'27/11/2026':'31/08/2026'}. La póliza y el precio mostrados por la aseguradora en el momento de contratar prevalecen sobre este resumen.</div>
+      <div class="detail-source">Fuente de comparación: ${p.source}. Revisión ViajeroLatam: ${d.key==='assistcard'?'09/12/2026':(d.key==='ergo'||d.key==='fit2trip')?'27/11/2026':'31/08/2026'}. La póliza y el precio mostrados por la aseguradora en el momento de contratar prevalecen sobre este resumen.</div>
     </div>
   </div>`;
 }
@@ -3850,6 +3868,7 @@ function updateQuickCompare(){
         return '<strong>≈ '+euroFixed(resultTotalEUR(d.key))+' €</strong><div class="matrix-origin-price">'+(d.key==='iati'?'IATI':'Go | World')+(SCHENGEN_ROUTE_COUNTRIES.has(normalizedOrigin())?' · importe orientativo, según condiciones':' · importe orientativo, elegibilidad por confirmar')+'</div>';
       if(d.key==='assist365'&&isAssist365LatamUsRoute())
         return '<strong>≈ '+euroFixed(resultTotalEUR(d.key))+' €</strong><div class="matrix-origin-price">LATAM → EE. UU. · precio de referencia, según condiciones</div>';
+      if(d.key==='assistcard')return '<strong>≈ '+resultFormatCurrencyFromEUR(resultTotalEUR(d.key),resultDestinationCurrency())+'</strong>'+(isCubaToEuropeRoute()?resultUSDApproxMarkup(resultTotalEUR(d.key),true):'')+'<div class="matrix-origin-price">Estimación basada en Assist 365, no cotización</div>';
       if(d.key==='fit2trip')return '<strong>≈ '+euroFixed(resultTotalEUR(d.key))+' €</strong><div class="matrix-origin-price">Estimación basada en InterMundial, no cotización</div>';
       if(d.key==='ergo')return '<strong>≈ '+euroFixed(resultTotalEUR(d.key))+' €</strong><div class="matrix-origin-price">Estimación editorial independiente de la tarifa de Select</div>';
       if(d.key==='axa'&&isAxaSchengenUsUkRate())return '<strong>≈ '+euroFixed(resultTotalEUR(d.key))+' €</strong><div class="matrix-origin-price">Estimación editorial · elegibilidad por confirmar</div>';
@@ -3864,7 +3883,7 @@ function updateQuickCompare(){
         : '≈ '+resultFormatCurrencyFromEUR(resultTotalEUR(d.key),resultOriginCurrency())+' origen';
       return '<strong>≈ '+resultFormatCurrencyFromEUR(resultTotalEUR(d.key),resultDestinationCurrency())+'</strong>'+(isCubaToEuropeRoute()?resultUSDApproxMarkup(resultTotalEUR(d.key),true):'')+(isSchengenToSchengenRoute()?'<div class="matrix-origin-price">Referencia en EUR, no cotización</div>':'<div class="matrix-origin-price">'+originLabel+'</div>');
     }),
-    row('Referencia diaria',(d)=>d.key==='fit2trip'
+    row('Referencia diaria',(d)=>(d.key==='fit2trip'||d.key==='assistcard')
       ? '<span>≈ '+euroFixed(fixedOrientativeRate(d.key))+' €/persona/día · estimado</span>'
       : (d.key==='ergo'||(d.key==='axa'&&isAxaSchengenUsUkRate()))
       ? '<span>≈ '+euroFixed(fixedOrientativeRate(d.key))+' €/persona/día · orientativo</span>'
@@ -3948,7 +3967,7 @@ function applyFilters(){
   const wantBaggage=document.getElementById('f6')?document.getElementById('f6').checked:false;
   let filtered=visibleProviders().filter(d=>{
     const p=providerProfile(d);
-    if(onlyEligible&&!p.eligible&&d.key!=='ergo'&&d.key!=='fit2trip'&&!(d.key==='axa'&&isAxaSchengenUsUkRate())&&!((isWorldToLatamRoute()||isUsToSchengenRoute())&&(d.key==='intermundial'||d.key==='iati')&&p.reviewable)) return false;
+    if(onlyEligible&&!p.eligible&&d.key!=='assistcard'&&d.key!=='ergo'&&d.key!=='fit2trip'&&!(d.key==='axa'&&isAxaSchengenUsUkRate())&&!((isWorldToLatamRoute()||isUsToSchengenRoute())&&(d.key==='intermundial'||d.key==='iati')&&p.reviewable)) return false;
     if(wantNoFranquicia&&!p.franquicia.toLowerCase().includes('sin franquicia')) return false;
     if(wantTele&&!p.tele) return false;
     if(wantCancel&&!p.cancel) return false;
@@ -3966,8 +3985,8 @@ function sortData(data,val){
     // por esos importes aunque la elegibilidad siga pendiente en otras residencias.
     // En el resto de rutas conservar el tratamiento previo de tarifas no cotizadas.
     const hasRouteReference=isWorldToLatamRoute()||isUsToSchengenRoute()||isAssist365LatamUsRoute();
-    const ra=hasRouteReference?resultTotalEUR(a.key):(providerProfile(a).reviewable&&a.key!=='ergo'&&a.key!=='fit2trip'&&!(a.key==='axa'&&isAxaSchengenUsUkRate())?Infinity:fixedOrientativeRate(a.key));
-    const rb=hasRouteReference?resultTotalEUR(b.key):(providerProfile(b).reviewable&&b.key!=='ergo'&&b.key!=='fit2trip'&&!(b.key==='axa'&&isAxaSchengenUsUkRate())?Infinity:fixedOrientativeRate(b.key));
+    const ra=hasRouteReference?resultTotalEUR(a.key):(providerProfile(a).reviewable&&a.key!=='assistcard'&&a.key!=='ergo'&&a.key!=='fit2trip'&&!(a.key==='axa'&&isAxaSchengenUsUkRate())?Infinity:fixedOrientativeRate(a.key));
+    const rb=hasRouteReference?resultTotalEUR(b.key):(providerProfile(b).reviewable&&b.key!=='assistcard'&&b.key!=='ergo'&&b.key!=='fit2trip'&&!(b.key==='axa'&&isAxaSchengenUsUkRate())?Infinity:fixedOrientativeRate(b.key));
     return ra-rb;
   });
   else if(val==='cobertura') d.sort((a,b)=>providerProfile(b).coverageRank-providerProfile(a).coverageRank);

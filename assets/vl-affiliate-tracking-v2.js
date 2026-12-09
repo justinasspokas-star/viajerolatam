@@ -107,6 +107,7 @@
     if (h.indexOf('intermundial.es') !== -1) return 'intermundial';
     if (h.indexOf('tradedoubler.com') !== -1 && /[?&]p=362997(?:&|$)/.test(h)) return 'fit2trip';
     if (h.indexOf('tradedoubler.com') !== -1 && h.indexOf('343758') !== -1) return 'axa';
+    if (h.indexOf('awin1.com/cread.php') !== -1 && /[?&]awinmid=120874(?:&|$)/.test(h)) return 'assistcard';
     if (h.indexOf('awin1.com/cread.php') !== -1 && /[?&]awinmid=114654(?:&|$)/.test(h)) return 'ergo';
     if (h.indexOf('saily.com') !== -1) return 'saily';
     return '';
