@@ -1322,6 +1322,7 @@ nav .brand-logo img{height:36px!important;max-width:164px!important;width:auto!i
 .insurer-logo-shell{display:inline-flex;align-items:center;justify-content:center;border:1px solid #E4EDF5;border-radius:12px;overflow:hidden;flex:0 0 auto;box-shadow:0 2px 8px rgba(11,31,58,.05)}
 .insurer-logo-shell img{display:block;width:100%;height:100%;object-fit:contain;padding:7px;background:#fff}
 .insurer-logo-shell.provider-chapka img{padding:4px 2px;transform:scale(1.14);transform-origin:center}
+.insurer-logo-shell.provider-assistcard img{padding:3px;transform:scale(1.13);transform-origin:center}
 .insurer-logo-shell.provider-assist365 img{padding:8px 5px;transform:scale(1.08);transform-origin:center;background:#fff}
 .insurer-logo-fallback{display:none;width:100%;height:100%;align-items:center;justify-content:center;font-weight:900;font-size:13px;letter-spacing:.02em}
 .insurer-logo-card{width:76px;height:76px}
@@ -3548,14 +3549,17 @@ function providerProfile(d){
     return {plan:'Totaltravel',eligible:true,eligibility:'Disponible para residentes en España',medica:'Hasta 5.000.000 €',repatriacion:'Ilimitada',franquicia:'Sin franquicia médica',cancelacion:'Hasta 5.000 € · opcional',equipaje:'Hasta 2.500 €',demora:'Según condiciones',tele:true,aventura:false,cancel:true,baggage:true,publicRate:1.85,coverageRank:92,bestFor:'Residentes en España que buscan cobertura médica alta, equipaje, asistencia digital y cancelación disponible.',caution:'Para residentes en España mantenemos Totaltravel. El precio y las garantías exactas dependen de la modalidad elegida.',source:'Intermundial Totaltravel · web oficial · revisión 31/08/2026'};
   }
   if(d.key==='assistcard'){
-    return {plan:'Assist Card · modalidad a confirmar',eligible:false,reviewable:true,
-      eligibility:'Confirma residencia, destino y duración con Assist Card',
-      medica:'Según modalidad',repatriacion:'Consultar condiciones',franquicia:'Consultar condiciones',
-      cancelacion:'Según modalidad',equipaje:'Según modalidad',demora:'Según condiciones',
-      tele:false,aventura:false,cancel:false,baggage:false,publicRate:null,coverageRank:0,
-      bestFor:'Viajeros desde LATAM que quieren comparar otra opción de asistencia internacional.',
-      caution:'Estimación comparativa basada en Assist 365, no cotización ni tarifa de Assist Card. Confirma la modalidad, coberturas, elegibilidad y precio final directamente con Assist Card.',
-      source:'Estimación editorial ViajeroLatam basada en Assist 365 · 09/12/2026'};
+    const schengen=isAssist365LatamSchengenRoute();
+    return {plan:schengen?'Asistencia de viaje · Schengen':'Asistencia de viaje · EE. UU.',eligible:false,reviewable:true,
+      eligibility:'Oferta y condiciones según país de emisión y plan',
+      medica:schengen?'Accidentes: 60.000 USD de referencia':'Consultas, hospitalización y medicamentos',
+      repatriacion:schengen?'60.000 USD de referencia':'Sanitaria, según condiciones',
+      franquicia:'Según plan contratado',
+      cancelacion:'Consultar opción de cancelación',equipaje:'Asistencia por pérdida o demora',demora:'Asistencia al viajero, según plan',
+      tele:true,aventura:false,cancel:false,baggage:false,publicRate:null,coverageRank:0,
+      bestFor:schengen?'Viajeros a España y Schengen que buscan asistencia médica internacional y atención en español.':'Viajeros a Estados Unidos que buscan asistencia médica, hospitalización y atención en español.',
+      caution:'Coberturas publicadas como referencia; el plan y sus límites dependen del país de emisión. Estimación de precio basada en Assist 365, no cotización de Assist Card.',
+      source:schengen?'<a href="https://www.assistcard.com/co/seguro-de-viaje-para-europa" target="_blank" rel="noopener noreferrer">Assist Card Colombia · Europa</a> (accidentes y repatriación; USD o equivalente en EUR)':'<a href="https://www.assistcard.com/co/seguro-de-viaje-a-los-estados-unidos" target="_blank" rel="noopener noreferrer">Assist Card Colombia · Estados Unidos</a>'};
   }
   if(d.key==='assist365'){
     if(isAssist365LatamUsRoute())return {
@@ -3625,6 +3629,7 @@ function providerDifferentiator(d,p){
   }
   if(d.key==='fit2trip') return 'Posibilidad de solicitar cobertura de enfermedades preexistentes declaradas, sujeta a aceptación y condiciones.';
   if(d.key==='ergo') return 'Asistencia por vídeo o presencial con Air Doctor fuera de España, según modalidad Select.';
+  if(d.key==='assistcard') return 'Telemedicina 24/7 a través de la app y atención en español, según condiciones.';
   if(d.key==='assist365') return '📅 Flexibilidad para cancelar o cambiar las fechas de tu asistencia sin coste, según condiciones.';
   return '';
 }
@@ -3674,7 +3679,7 @@ function renderCard(d){
   const unavailable=!p.eligible&&!pending;
   const pill=(txt,cls='cpill-navy')=>`<span class="cpill ${cls}">${txt}</span>`;
   const pills=[
-    d.key==='assistcard'?pill('Coberturas por confirmar','cpill-navy'):d.key==='ergo'?pill('Coberturas de referencia · Select','cpill-navy'):pill(p.medica,'cpill-green'),
+    d.key==='assistcard'?pill('Asistencia médica internacional','cpill-green'):d.key==='ergo'?pill('Coberturas de referencia · Select','cpill-navy'):pill(p.medica,'cpill-green'),
     p.franquicia.toLowerCase().includes('sin franquicia')?pill('Sin franquicia','cpill-green'):'',
     p.tele?pill('Asistencia digital','cpill-navy'):'',
     p.cancel?pill('Cancelación disponible','cpill-amber'):''
@@ -3695,7 +3700,7 @@ function renderCard(d){
   const destDaily=resultFormatCurrencyFromEUR(fixedRate,destCur);
   let price=`<div class="public-price-label">Total orientativo · ${resultTripLabel()}</div><div class="public-price">≈ ${destTotal} <small>moneda de referencia · total viaje</small></div>${originPriceMarkup}<div class="public-price-sub">${destDaily}/persona/día × ${resultTripDays()} día${resultTripDays()===1?'':'s'} × ${resultTripPeople()} viajero${resultTripPeople()===1?'':'s'}. Estimación ViajeroLatam; confirma el precio final con el proveedor.</div>`;
   if(d.key==='assistcard'){
-    price=`<div class="public-price-label">Assist Card · ${resultTripLabel()}</div><div class="public-price">≈ ${destTotal} <small>total orientativo del viaje</small></div>${originPriceMarkup}<div class="public-price-sub"><strong>≈ ${destDaily}/persona/día</strong> de media. Estimación comparativa basada en Assist 365, no cotización de Assist Card. Confirma residencia, coberturas y precio final con Assist Card.</div>`;
+    price=`<div class="public-price-label">Assist Card · ${resultTripLabel()}</div><div class="public-price">≈ ${destTotal} <small>total orientativo del viaje</small></div>${originPriceMarkup}<div class="public-price-sub"><strong>≈ ${destDaily}/persona/día</strong> de media. Estimación comparativa basada en Assist 365, no cotización de Assist Card. Precio y coberturas finales según el plan contratado.</div>`;
   }
   if(d.key==='fit2trip'){
     price=`<div class="public-price-label">Total orientativo · ${resultTripLabel()}</div><div class="public-price">≈ ${euroFixed(totalEUR)} € <small>total del viaje</small></div>${destCur!=='EUR'?`<div class="trip-origin-price">≈ ${destTotal} <span>moneda de destino</span></div>`:''}<div class="public-price-sub"><strong>≈ ${euroFixed(fixedRate)} €/persona/día</strong> de media. Estimación comparativa basada en InterMundial; no es una cotización de Fit2Trip ni una tarifa asociada al plan Estándar.</div>`;
@@ -3786,7 +3791,7 @@ function renderCard(d){
     price=price.replace(/(<div class="public-price">[\s\S]*?<\/div>)/,
       '$1'+resultUSDApproxMarkup(totalEUR,false));
   }
-  const availability=(d.key==='fit2trip'||d.key==='ergo'||((d.key==='iati'||d.key==='intermundial')&&isUsToSchengenRoute()))
+  const availability=(d.key==='assistcard'||d.key==='fit2trip'||d.key==='ergo'||((d.key==='iati'||d.key==='intermundial')&&isUsToSchengenRoute()))
     ? ''
     : pending
     ? `<div class="availability-note no">⚠ ${p.eligibility}</div>`
@@ -3802,7 +3807,7 @@ function renderCard(d){
     <div class="card-body">
       <div class="card-logo-block">
         ${insurerLogoMarkup(d,'card')}
-        <div class="card-logo-meta"><div class="card-name">${d.name}</div><div class="card-plan-under-logo">${p.plan}</div>${pending&&d.key!=='ergo'&&d.key!=='fit2trip'?'<div class="card-verified">⚠ Elegibilidad por confirmar</div>':''}</div>
+        <div class="card-logo-meta"><div class="card-name">${d.name}</div><div class="card-plan-under-logo">${p.plan}</div>${pending&&d.key!=='assistcard'&&d.key!=='ergo'&&d.key!=='fit2trip'?'<div class="card-verified">⚠ Elegibilidad por confirmar</div>':''}</div>
       </div>
       <div class="card-coverage">
         <div class="coverage-pills">${pills}</div>
@@ -3822,12 +3827,12 @@ function renderCard(d){
     </div>
     <div class="card-details" id="det-${d.id}">
       <div class="details-grid">
-        <div class="detail-item"><div class="detail-label">Gastos médicos</div><div class="detail-val">${p.medica}</div><div class="detail-sub">${d.key==='assistcard'?'Cobertura por confirmar con Assist Card':d.key==='ergo'?'Referencia publicada; consulta modalidad y ámbito':'Límite publicado para la modalidad mostrada'}</div></div>
+        <div class="detail-item"><div class="detail-label">Gastos médicos</div><div class="detail-val">${p.medica}</div><div class="detail-sub">${d.key==='assistcard'?'Referencia publicada por Assist Card Colombia; varía según plan y país de emisión':d.key==='ergo'?'Referencia publicada; consulta modalidad y ámbito':'Límite publicado para la modalidad mostrada'}</div></div>
         <div class="detail-item"><div class="detail-label">Repatriación</div><div class="detail-val">${p.repatriacion}</div><div class="detail-sub">Sujeta a condiciones de la póliza</div></div>
         <div class="detail-item"><div class="detail-label">Franquicia</div><div class="detail-val">${p.franquicia}</div><div class="detail-sub">Revisa exclusiones y supuestos · <a href="/blog/franquicia-medica-seguro-viaje/" aria-label="Entender qué es la franquicia médica">¿Qué significa?</a></div></div>
         <div class="detail-item"><div class="detail-label">Cancelación</div><div class="detail-val">${p.cancelacion}</div><div class="detail-sub">Puede ser opcional o exigir contratación temprana</div></div>
         <div class="detail-item"><div class="detail-label">Equipaje</div><div class="detail-val">${p.equipaje}</div><div class="detail-sub">Límites y sublímites dependen del plan</div></div>
-        <div class="detail-item"><div class="detail-label">Elegibilidad</div><div class="detail-val">${p.reviewable?'Por confirmar con la aseguradora':p.eligible?'Compatible con origen seleccionado':'No compatible según oferta enlazada'}</div><div class="detail-sub">Confirma país de residencia real antes de pagar</div></div>
+        <div class="detail-item"><div class="detail-label">Elegibilidad</div><div class="detail-val">${d.key==='assistcard'?'Según país de emisión y plan':p.reviewable?'Por confirmar con la aseguradora':p.eligible?'Compatible con origen seleccionado':'No compatible según oferta enlazada'}</div><div class="detail-sub">Confirma país de residencia real antes de pagar</div></div>
       </div>
       <div class="detail-source">Fuente de comparación: ${p.source}. Revisión ViajeroLatam: ${d.key==='assistcard'?'09/12/2026':(d.key==='ergo'||d.key==='fit2trip')?'27/11/2026':'31/08/2026'}. La póliza y el precio mostrados por la aseguradora en el momento de contratar prevalecen sobre este resumen.</div>
     </div>
@@ -3855,7 +3860,7 @@ function updateQuickCompare(){
   head.innerHTML=`<tr><th class="feature-head">Comparativa</th>${profiles.map(({d,p})=>`<th><div class="matrix-brand">${insurerLogoMarkup(d,'table')}<div class="matrix-brand-name">${d.name}</div><div class="matrix-plan">${p.plan}</div></div></th>`).join('')}</tr>`;
   const row=(label,fn)=>`<tr><td class="matrix-label">${label}</td>${profiles.map(({d,p})=>`<td>${fn(d,p)}</td>`).join('')}</tr>`;
   body.innerHTML=[
-    row('Disponible',(_,p)=>p.reviewable?'<span class="status-no">Por confirmar</span>':p.eligible?'<span class="status-ok">Según condiciones</span>':'<span class="status-no">No</span>'),
+    row('Disponible',(d,p)=>d.key==='assistcard'?'<span>Según plan y país de emisión</span>':p.reviewable?'<span class="status-no">Por confirmar</span>':p.eligible?'<span class="status-ok">Según condiciones</span>':'<span class="status-no">No</span>'),
     row('Diferencial',(d,p)=>`<div class="matrix-diff">${providerDifferentiator(d,p)}</div>`),
     row('Gastos médicos',(_,p)=>p.medica),
     row('<a href="/blog/franquicia-medica-seguro-viaje/" aria-label="Qué es la franquicia médica">Franquicia · ¿qué es?</a>',(_,p)=>p.franquicia),
