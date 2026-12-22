@@ -456,7 +456,7 @@ article [id]{scroll-margin-top:100px}
 </div>
 <div id="vl-flight-mount" class="vl-flight-mount"></div>
 <noscript><p>El buscador necesita JavaScript para funcionar.</p></noscript>
-<p class="vl-flight-disclosure">Herramienta externa de Travelpayouts. Los precios se muestran en USD y pueden variar. Podemos recibir una comisión si reservás a través del widget. También podés <a class="vl-flight-alt" href="https://www.kayak.com.ar/vuelos/Buenos-Aires-BUE/Madrid-Adolfo-Suarez-Madrid-Barajas-MAD" target="_blank" rel="noopener noreferrer">consultar vuelos sin cargar el widget</a>.</p>
+<p class="vl-flight-disclosure">Herramienta externa de Travelpayouts. Los precios se muestran en EUR y pueden variar. Podemos recibir una comisión si reservás a través del widget. También podés <a class="vl-flight-alt" href="https://www.kayak.com.ar/vuelos/Buenos-Aires-BUE/Madrid-Adolfo-Suarez-Madrid-Barajas-MAD" target="_blank" rel="noopener noreferrer">consultar vuelos sin cargar el widget</a>.</p>
 </section>
 <script id="vl-flight-widget-loader">
 (function(){
@@ -478,7 +478,7 @@ article [id]{scroll-margin-top:100px}
     var script=document.createElement('script');
     script.async=true;
     script.charset='utf-8';
-    script.src='https://tpembd.com/content?currency=usd&trs=533730&shmarker=211686&powered_by=true&locale=es&from_name=buenos-aires_ba_ar&to_name=MAD&show_header=true&limit=3&primary_color=00AE98&results_background_color=FFFFFF&form_background_color=FFFFFF&campaign_id=111&promo_id=4478';
+    script.src='https://tpembd.com/content?currency=eur&trs=533730&shmarker=211686&powered_by=true&locale=es&from_name=buenos-aires_ba_ar&to_name=MAD&show_header=false&limit=4&primary_color=00AE98&results_background_color=FFFFFF&form_background_color=FFFFFF&campaign_id=111&promo_id=4478';
     script.onerror=function(){clearTimeout(timer);showMessage('El buscador externo no está disponible en este momento. Podés utilizar el enlace alternativo de abajo.',false);};
     function check(){if(mount.querySelector('iframe')||Array.from(mount.children).some(function(el){return el.tagName!=='SCRIPT'&&el.getBoundingClientRect().height>20;})){clearTimeout(timer);state.hidden=true;return true;}return false;}
     if(window.MutationObserver){observer=new MutationObserver(check);observer.observe(mount,{childList:true,subtree:true,attributes:true});}
