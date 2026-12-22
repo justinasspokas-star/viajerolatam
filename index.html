@@ -3555,7 +3555,7 @@ document.addEventListener('click', function(e){
     started=true;show('Cargando el buscador de vuelos…',false);
     var script=document.createElement('script');
     script.async=true;script.charset='utf-8';
-    script.src='https://tpembd.com/content?currency=eur&trs=533730&shmarker=211686&locale=es&stops=any&show_hotels=false&powered_by=true&border_radius=30&plain=true&color_button=%2300A991&color_button_text=%23ffffff&promo_id=3414&campaign_id=111';
+    script.src='https://tpembd.com/content?currency=eur&trs=533730&shmarker=211686&powered_by=true&locale=es&stops=-1&show_header=false&limit=25&primary_color=00AE98&results_background_color=FFFFFF&form_background_color=FFFFFF&campaign_id=111&promo_id=4478';
     script.onerror=function(){failed=true;clearTimeout(timer);if(observer)observer.disconnect();show('El buscador externo no está disponible en este momento. Puedes seguir comparando seguros.',false);};
     script.onload=rendered;
     if(window.MutationObserver){observer=new MutationObserver(rendered);observer.observe(mount,{childList:true,subtree:true});}
