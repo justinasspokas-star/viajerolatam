@@ -2657,14 +2657,14 @@ section#como-funciona.how{position:relative;isolation:isolate;overflow:hidden;ba
 }
 </style>
 <style id="vl-home-flight-css">
-#comparar .vl-home-flight-option{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:12px 0;border:1px solid #D6E7E1;border-radius:14px;background:#F3FAF7;color:#0B1F3A;text-align:left;cursor:pointer;min-height:56px;box-sizing:border-box}
-#comparar .vl-home-flight-option:has(input:checked){border-color:#00A991;background:#EBF9F4}
-#comparar .vl-home-flight-option input[type="checkbox"]{appearance:auto!important;-webkit-appearance:checkbox!important;accent-color:#008D78;display:block!important;box-sizing:border-box!important;width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;max-width:20px!important;max-height:20px!important;padding:0!important;margin:0!important;flex:0 0 20px;cursor:pointer}
-#comparar .vl-home-flight-option input:focus-visible{outline:2px solid #008D78;outline-offset:3px}
-#comparar .vl-home-flight-option span{display:block;min-width:0}
-#comparar .vl-home-flight-option strong{display:block;font-size:14px;font-weight:800;line-height:1.35;color:#0B1F3A}
-#comparar .vl-home-flight-option small{display:block;margin-top:3px;font-size:12px;line-height:1.45;color:#49677C}
-#vl-home-flight-panel{width:100%;min-width:0;max-width:100%;margin-top:16px;padding:16px 0 0;border-top:1px solid #DCE7E5;text-align:left;color:#0B1F3A}
+#comparar #vl-home-comparator-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;padding:5px;margin:0 0 20px;box-sizing:border-box;background:#EDF3F3;border:1px solid #E1E9E8;border-radius:16px}
+#comparar #vl-home-comparator-tabs .vl-home-comparator-tab{appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:48px;padding:10px 8px;border:1px solid transparent;border-radius:12px;background:transparent;color:#36566A;font-family:inherit;font-weight:750;font-size:15px;line-height:1.3;text-align:center;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+#comparar #vl-home-comparator-tabs .vl-home-comparator-tab svg{width:21px;height:21px;flex:0 0 21px}
+#comparar #vl-home-comparator-tabs .vl-home-comparator-tab[aria-pressed="true"]{background:#008D78;color:#fff;box-shadow:0 3px 9px rgba(0,100,82,.15)}
+#comparar #vl-home-comparator-tabs .vl-home-comparator-tab[aria-pressed="false"]:hover{background:#DFEBE9;color:#0B1F3A}
+#comparar #vl-home-comparator-tabs .vl-home-comparator-tab:focus-visible{outline:2px solid #0B1F3A;outline-offset:2px}
+#comparar #vl-search-form[hidden]{display:none!important}
+#vl-home-flight-panel{width:100%;min-width:0;max-width:100%;margin:0;padding:2px 0 0;border:0;text-align:left;color:#0B1F3A}
 #vl-home-flight-panel[hidden],#vl-home-flight-status[hidden],#vl-home-flight-settings[hidden]{display:none!important}
 #vl-home-flight-panel h2{color:#0B1F3A;font-size:19px;font-weight:800;line-height:1.25;margin:0 0 6px}
 #vl-home-flight-panel .vl-flight-description{font-size:13px;color:#49677C;line-height:1.5;margin:0 0 12px}
@@ -2673,8 +2673,8 @@ section#como-funciona.how{position:relative;isolation:isolate;overflow:hidden;ba
 #vl-home-flight-mount{width:100%;min-width:0;max-width:100%;overflow:visible}
 #vl-home-flight-mount iframe{max-width:100%;width:100%;min-width:0;display:block;border:0}
 #vl-home-flight-panel .vl-flight-disclosure{font-size:11px;line-height:1.5;color:#49677C;margin:10px 0 0;overflow-wrap:anywhere}
-@media(max-width:768px){#comparar .vl-home-flight-option{padding:10px;gap:10px}#comparar .vl-home-flight-option strong{font-size:13px}#comparar .vl-home-flight-option small{font-size:11px}#vl-home-flight-mount iframe{min-height:400px}#vl-home-flight-panel h2{font-size:17px}}
-@media(max-width:380px){#vl-home-flight-mount iframe{min-height:460px}}
+@media(max-width:768px){#comparar #vl-home-comparator-tabs{margin-bottom:13px;padding:4px;gap:4px;border-radius:13px}#comparar #vl-home-comparator-tabs .vl-home-comparator-tab{font-size:12px;min-height:44px;padding:8px 5px;gap:5px;border-radius:10px}#comparar #vl-home-comparator-tabs .vl-home-comparator-tab svg{width:18px;height:18px;flex-basis:18px}#vl-home-flight-mount iframe{min-height:400px}#vl-home-flight-panel h2{font-size:17px}}
+@media(max-width:380px){#vl-home-flight-mount iframe{min-height:460px}#comparar #vl-home-comparator-tabs .vl-home-comparator-tab{font-size:11.5px;gap:4px}}
 </style>
 </head>
 <body>
@@ -2852,6 +2852,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMobMenu
   }
 }
 </style>
+<div id="vl-home-comparator-tabs" role="group" aria-label="Elige qué comparar">
+<button type="button" class="vl-home-comparator-tab" id="vl-home-tab-insurance" aria-pressed="true" aria-controls="vl-search-form">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Seguros de viaje</span>
+</button>
+<button type="button" class="vl-home-comparator-tab" id="vl-home-tab-flights" aria-pressed="false" aria-controls="vl-home-flight-panel">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 21v-8l-5-3-5 3v8l5-3 5 3ZM12 10V3m-2 2 2-2 2 2M7 13l-5 3v-4l10-6 10 6v4l-5-3"/></svg><span>Vuelos</span>
+</button>
+</div>
 <form action="/resultados/" class="vl-search-form" id="vl-search-form" method="get">
 <div class="search-top-row">
 <div class="vl-field">
@@ -2949,18 +2957,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMobMenu
 <div id="sb-duracion-display">
 <div id="sb-duracion-main">📅 Duración total: <span id="sb-duracion-text">Selecciona tus fechas</span></div>
 </div>
-<label class="vl-home-flight-option" for="vl-home-flight-opt">
-<input id="vl-home-flight-opt" type="checkbox" aria-controls="vl-home-flight-panel" autocomplete="off">
-<span><strong>¿Aún no tienes vuelo?</strong><small>Quiero comparar también precios de vuelos.</small></span>
-</label>
 <button class="sb-btn vl-submit" type="submit">
 <svg fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
 Comparar gratis
 </button>
 </form>
 <section id="vl-home-flight-panel" aria-labelledby="vl-home-flight-title" hidden>
-<h2 id="vl-home-flight-title">Encuentra tu vuelo</h2>
-<p class="vl-flight-description">Compara precios de vuelos con Kiwi. Selecciona tu aeropuerto, destino y fechas.</p>
+<h2 id="vl-home-flight-title">Compara vuelos baratos</h2>
+<p class="vl-flight-description">Selecciona tu aeropuerto, destino y fechas para comparar precios con Kiwi.</p>
 <div id="vl-home-flight-status" role="status" aria-live="polite">
 <span id="vl-home-flight-message">Para cargar el buscador externo, habilita las cookies de marketing.</span>
 <button id="vl-home-flight-settings" type="button" data-vl-cookie-settings>Configurar cookies</button>
@@ -3518,13 +3522,16 @@ document.addEventListener('click', function(e){
 <script id="vl-home-flight-loader">
 (function(){
   'use strict';
-  var opt=document.getElementById('vl-home-flight-opt');
+  var insuranceTab=document.getElementById('vl-home-tab-insurance');
+  var flightsTab=document.getElementById('vl-home-tab-flights');
+  var insuranceForm=document.getElementById('vl-search-form');
+  var active='insurance';
   var panel=document.getElementById('vl-home-flight-panel');
   var mount=document.getElementById('vl-home-flight-mount');
   var status=document.getElementById('vl-home-flight-status');
   var message=document.getElementById('vl-home-flight-message');
   var settings=document.getElementById('vl-home-flight-settings');
-  if(!opt||!panel||!mount||!status||!message||!settings)return;
+  if(!insuranceTab||!flightsTab||!insuranceForm||!panel||!mount||!status||!message||!settings)return;
   var consent={analytics:false,marketing:false},started=false,ready=false,failed=false,observer,timer;
   try{var saved=JSON.parse(localStorage.getItem('vl_cookie_consent_v1')||'null');if(saved&&saved.version===1&&saved.expiresAt>Date.now()){consent={analytics:!!saved.analytics,marketing:!!saved.marketing};}}catch(e){}
   function track(name){if(consent.analytics&&typeof window.gtag==='function'){window.gtag('event',name,{event_category:'flight_widget',affiliate_partner:'kiwi',page_location:location.href});}}
@@ -3537,7 +3544,7 @@ document.addEventListener('click', function(e){
     ready=true;clearTimeout(timer);if(observer)observer.disconnect();status.hidden=true;track('flight_widget_loaded');
   }
   function load(){
-    if(!opt.checked||!consent.marketing||started)return;
+    if(active!=='flights'||!consent.marketing||started)return;
     started=true;show('Cargando el buscador de vuelos…',false);
     var script=document.createElement('script');
     script.async=true;script.charset='utf-8';
@@ -3549,14 +3556,25 @@ document.addEventListener('click', function(e){
     mount.appendChild(script);
   }
   function sync(){
-    panel.hidden=!opt.checked;
-    if(!opt.checked)return;
+    var flights=active==='flights';
+    insuranceTab.setAttribute('aria-pressed',String(!flights));
+    flightsTab.setAttribute('aria-pressed',String(flights));
+    insuranceForm.hidden=flights;
+    panel.hidden=!flights;
+    if(!flights)return;
     if(!consent.marketing){show('Para cargar el buscador externo, habilita las cookies de marketing.',true);return;}
     if(ready){status.hidden=true;return;}
     load();
   }
-  opt.checked=false;
-  opt.addEventListener('change',function(){if(opt.checked)track('flight_option_checked');sync();});
+  function selectMode(mode){
+    if(active===mode)return;
+    active=mode;
+    if(mode==='flights')track('flight_option_checked');
+    sync();
+    if(mode==='flights'&&ready)window.requestAnimationFrame(function(){window.dispatchEvent(new Event('resize'));});
+  }
+  insuranceTab.addEventListener('click',function(){selectMode('insurance');});
+  flightsTab.addEventListener('click',function(){selectMode('flights');});
   window.addEventListener('vl:consent-updated',function(event){
     var detail=event.detail||{};
     var revoked=consent.marketing&&!detail.marketing&&started;
