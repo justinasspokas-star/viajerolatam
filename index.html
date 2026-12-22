@@ -45,10 +45,11 @@ body { overflow-x: hidden; max-width: 100vw; }
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
-img, video, iframe, svg {
+img, video, svg {
   max-width: 100%;
   height: auto;
 }
+iframe { max-width: 100%; }
 
 /* 2. MOBILE — 768px */
 @media screen and (max-width: 768px) {
@@ -2655,6 +2656,26 @@ section#como-funciona.how{position:relative;isolation:isolate;overflow:hidden;ba
   #comparar #vl-search-form .vl-cal-trigger{padding:7px 6px!important;font-size:12px!important}
 }
 </style>
+<style id="vl-home-flight-css">
+#comparar .vl-home-flight-option{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:12px 0;border:1px solid #D6E7E1;border-radius:14px;background:#F3FAF7;color:#0B1F3A;text-align:left;cursor:pointer;min-height:56px;box-sizing:border-box}
+#comparar .vl-home-flight-option:has(input:checked){border-color:#00A991;background:#EBF9F4}
+#comparar .vl-home-flight-option input[type="checkbox"]{appearance:auto!important;-webkit-appearance:checkbox!important;accent-color:#008D78;display:block!important;box-sizing:border-box!important;width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;max-width:20px!important;max-height:20px!important;padding:0!important;margin:0!important;flex:0 0 20px;cursor:pointer}
+#comparar .vl-home-flight-option input:focus-visible{outline:2px solid #008D78;outline-offset:3px}
+#comparar .vl-home-flight-option span{display:block;min-width:0}
+#comparar .vl-home-flight-option strong{display:block;font-size:14px;font-weight:800;line-height:1.35;color:#0B1F3A}
+#comparar .vl-home-flight-option small{display:block;margin-top:3px;font-size:12px;line-height:1.45;color:#49677C}
+#vl-home-flight-panel{width:100%;min-width:0;max-width:100%;margin-top:16px;padding:16px 0 0;border-top:1px solid #DCE7E5;text-align:left;color:#0B1F3A}
+#vl-home-flight-panel[hidden],#vl-home-flight-status[hidden],#vl-home-flight-settings[hidden]{display:none!important}
+#vl-home-flight-panel h2{color:#0B1F3A;font-size:19px;font-weight:800;line-height:1.25;margin:0 0 6px}
+#vl-home-flight-panel .vl-flight-description{font-size:13px;color:#49677C;line-height:1.5;margin:0 0 12px}
+#vl-home-flight-status{background:#F3FAF7;border:1px solid #D6E7E1;border-radius:12px;padding:12px;margin:0 0 12px;color:#49677C;font-size:13px;line-height:1.5}
+#vl-home-flight-settings{display:block;min-height:44px;margin:10px 0 0;padding:9px 14px;border:0;border-radius:12px;background:#0B1F3A;color:#fff;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+#vl-home-flight-mount{width:100%;min-width:0;max-width:100%;overflow:visible}
+#vl-home-flight-mount iframe{max-width:100%;width:100%;min-width:0;display:block;border:0}
+#vl-home-flight-panel .vl-flight-disclosure{font-size:11px;line-height:1.5;color:#49677C;margin:10px 0 0;overflow-wrap:anywhere}
+@media(max-width:768px){#comparar .vl-home-flight-option{padding:10px;gap:10px}#comparar .vl-home-flight-option strong{font-size:13px}#comparar .vl-home-flight-option small{font-size:11px}#vl-home-flight-mount iframe{min-height:400px}#vl-home-flight-panel h2{font-size:17px}}
+@media(max-width:380px){#vl-home-flight-mount iframe{min-height:460px}}
+</style>
 </head>
 <body>
 <!-- HOME COMPARADOR PRINCIPAL · 2026-09-07 -->
@@ -2928,11 +2949,25 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMobMenu
 <div id="sb-duracion-display">
 <div id="sb-duracion-main">📅 Duración total: <span id="sb-duracion-text">Selecciona tus fechas</span></div>
 </div>
+<label class="vl-home-flight-option" for="vl-home-flight-opt">
+<input id="vl-home-flight-opt" type="checkbox" aria-controls="vl-home-flight-panel" autocomplete="off">
+<span><strong>¿Aún no tienes vuelo?</strong><small>Quiero comparar también precios de vuelos.</small></span>
+</label>
 <button class="sb-btn vl-submit" type="submit">
 <svg fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
 Comparar gratis
 </button>
 </form>
+<section id="vl-home-flight-panel" aria-labelledby="vl-home-flight-title" hidden>
+<h2 id="vl-home-flight-title">Encuentra tu vuelo</h2>
+<p class="vl-flight-description">Compara precios de vuelos con Kiwi. Selecciona tu aeropuerto, destino y fechas.</p>
+<div id="vl-home-flight-status" role="status" aria-live="polite">
+<span id="vl-home-flight-message">Para cargar el buscador externo, habilita las cookies de marketing.</span>
+<button id="vl-home-flight-settings" type="button" data-vl-cookie-settings>Configurar cookies</button>
+</div>
+<div id="vl-home-flight-mount"></div>
+<p class="vl-flight-disclosure">Buscador externo de Kiwi a través de Travelpayouts. Precios en EUR. Podemos recibir una comisión si reservas a través de este servicio.</p>
+</section>
 </div>
 </div>
 </section>
@@ -3478,6 +3513,59 @@ document.addEventListener('click', function(e){
   function onMotionChange(){if(motion.matches)restore();}
   if(motion.addEventListener)motion.addEventListener('change',onMotionChange);
   else if(motion.addListener)motion.addListener(onMotionChange);
+})();
+</script>
+<script id="vl-home-flight-loader">
+(function(){
+  'use strict';
+  var opt=document.getElementById('vl-home-flight-opt');
+  var panel=document.getElementById('vl-home-flight-panel');
+  var mount=document.getElementById('vl-home-flight-mount');
+  var status=document.getElementById('vl-home-flight-status');
+  var message=document.getElementById('vl-home-flight-message');
+  var settings=document.getElementById('vl-home-flight-settings');
+  if(!opt||!panel||!mount||!status||!message||!settings)return;
+  var consent={analytics:false,marketing:false},started=false,ready=false,failed=false,observer,timer;
+  try{var saved=JSON.parse(localStorage.getItem('vl_cookie_consent_v1')||'null');if(saved&&saved.version===1&&saved.expiresAt>Date.now()){consent={analytics:!!saved.analytics,marketing:!!saved.marketing};}}catch(e){}
+  function track(name){if(consent.analytics&&typeof window.gtag==='function'){window.gtag('event',name,{event_category:'flight_widget',affiliate_partner:'kiwi',page_location:location.href});}}
+  function show(text,showSettings){status.hidden=false;message.textContent=text;settings.hidden=!showSettings;}
+  function rendered(){
+    if(ready||failed)return;
+    var iframe=mount.querySelector('iframe');
+    var visible=Array.from(mount.children).some(function(el){return el.tagName!=='SCRIPT'&&el.getBoundingClientRect().height>20;});
+    if(!iframe&&!visible)return;
+    ready=true;clearTimeout(timer);if(observer)observer.disconnect();status.hidden=true;track('flight_widget_loaded');
+  }
+  function load(){
+    if(!opt.checked||!consent.marketing||started)return;
+    started=true;show('Cargando el buscador de vuelos…',false);
+    var script=document.createElement('script');
+    script.async=true;script.charset='utf-8';
+    script.src='https://tpembd.com/content?currency=eur&trs=533730&shmarker=211686&locale=es&stops=any&show_hotels=false&powered_by=true&border_radius=30&plain=true&color_button=%2300A991&color_button_text=%23ffffff&promo_id=3414&campaign_id=111';
+    script.onerror=function(){failed=true;clearTimeout(timer);if(observer)observer.disconnect();show('El buscador externo no está disponible en este momento. Puedes seguir comparando seguros.',false);};
+    script.onload=rendered;
+    if(window.MutationObserver){observer=new MutationObserver(rendered);observer.observe(mount,{childList:true,subtree:true});}
+    timer=setTimeout(function(){rendered();if(!ready&&!failed)show('El buscador está tardando en responder. Puedes seguir comparando seguros.',false);},15000);
+    mount.appendChild(script);
+  }
+  function sync(){
+    panel.hidden=!opt.checked;
+    if(!opt.checked)return;
+    if(!consent.marketing){show('Para cargar el buscador externo, habilita las cookies de marketing.',true);return;}
+    if(ready){status.hidden=true;return;}
+    load();
+  }
+  opt.checked=false;
+  opt.addEventListener('change',function(){if(opt.checked)track('flight_option_checked');sync();});
+  window.addEventListener('vl:consent-updated',function(event){
+    var detail=event.detail||{};
+    var revoked=consent.marketing&&!detail.marketing&&started;
+    consent={analytics:!!detail.analytics,marketing:!!detail.marketing};
+    if(revoked){clearTimeout(timer);if(observer)observer.disconnect();mount.replaceChildren();location.reload();return;}
+    sync();
+  });
+  window.addEventListener('pageshow',function(){sync();});
+  sync();
 })();
 </script>
 </body>
