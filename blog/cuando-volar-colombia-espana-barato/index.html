@@ -463,6 +463,23 @@ footer{background:var(--navy);color:rgba(255,255,255,.45);padding:48px 5% 24px}
   #vl-blog-mobile-home-compare a:focus-visible{outline:3px solid #0B1F3A;outline-offset:3px}
 }
 </style>
+<style id="vl-flight-widget-css">
+.vl-flight-widget{min-width:0;max-width:100%;margin:28px 0 34px;padding:22px;border:1px solid #D5E7E1;border-radius:22px;background:#fff;box-shadow:0 10px 28px rgba(11,31,58,.06);scroll-margin-top:100px}
+.vl-flight-widget .vl-flight-kicker{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#087C68;margin:0 0 8px}
+.vl-flight-widget h2{color:#0B1F3A;font-family:"DM Serif Display",Georgia,serif;font-size:clamp(25px,3.2vw,34px);line-height:1.15;margin:0 0 8px}
+.vl-flight-widget .vl-flight-intro{color:#4A647E;font-size:14px;line-height:1.6;margin:0 0 16px}
+.vl-flight-widget .vl-flight-mount{width:100%;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.vl-flight-widget .vl-flight-mount iframe{max-width:100%!important;width:100%!important;border:0;display:block}
+.vl-flight-widget .vl-flight-state{padding:16px;background:#F5FBF8;border:1px solid #D5E7E1;border-radius:14px;display:grid;gap:10px}
+.vl-flight-widget .vl-flight-state[hidden]{display:none}
+.vl-flight-widget .vl-flight-state p{margin:0;font-size:13px;line-height:1.5}
+.vl-flight-widget .vl-flight-settings{justify-self:start;min-height:44px;padding:9px 16px;border:0;border-radius:999px;background:#00AE98;color:#0B1F3A;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.vl-flight-widget .vl-flight-settings:focus-visible,.vl-flight-widget a:focus-visible{outline:3px solid #00856c;outline-offset:3px}
+.vl-flight-widget .vl-flight-disclosure{font-size:12px;line-height:1.55;margin:13px 0 0;color:#4A647E}
+.vl-flight-widget .vl-flight-alt{font-weight:700;color:#0B1F3A;text-underline-offset:2px;overflow-wrap:anywhere}
+@media(max-width:860px){.vl-flight-widget{margin:22px 0 28px;padding:16px;border-radius:18px}}
+@media(max-width:480px){.vl-flight-widget{padding:12px}.vl-flight-widget .vl-flight-settings{width:100%;justify-self:stretch}.vl-flight-widget .vl-flight-intro{font-size:13px}}
+</style>
 </head>
 <body>
 <nav>
@@ -563,6 +580,61 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMobMenu
 </div>
 </div>
 <div class="page">
+<section id="buscar-vuelos" class="vl-flight-widget" aria-labelledby="vl-flight-title">
+<p class="vl-flight-kicker"><span aria-hidden="true">✈</span> Buscador de vuelos</p>
+<h2 id="vl-flight-title">Compara vuelos de Colombia a España</h2>
+<p class="vl-flight-intro">Elige Bogotá, Medellín, Cali u otro aeropuerto de salida, tu destino en España y las fechas de tu viaje. Revisa el precio final y el equipaje antes de reservar.</p>
+<div id="vl-flight-state" class="vl-flight-state" aria-live="polite">
+<p id="vl-flight-message">Para mostrar el buscador externo de vuelos, puedes habilitar las cookies de marketing en tu configuración.</p>
+<button id="vl-flight-settings" class="vl-flight-settings" type="button" data-vl-cookie-settings>Configurar cookies</button>
+</div>
+<div id="vl-flight-mount" class="vl-flight-mount"></div>
+<noscript><p>El buscador necesita JavaScript para funcionar.</p></noscript>
+<p class="vl-flight-disclosure">Herramienta externa de Travelpayouts. Los precios se muestran en USD y pueden variar. Podemos recibir una comisión si reservas a través del widget. También puedes <a class="vl-flight-alt" href="https://www.google.com/travel/flights/flights-from-bogota-to-madrid.html?hl=es" target="_blank" rel="noopener noreferrer">consultar vuelos sin cargar el widget</a>.</p>
+</section>
+<script id="vl-flight-widget-loader">
+(function(){
+  var section=document.getElementById('buscar-vuelos');
+  var mount=document.getElementById('vl-flight-mount');
+  var state=document.getElementById('vl-flight-state');
+  var message=document.getElementById('vl-flight-message');
+  var settings=document.getElementById('vl-flight-settings');
+  if(!section||!mount||!state||!message||!settings)return;
+  var allowed=false,near=false,loaded=false,timer,observer;
+  function savedMarketing(){
+    try{var c=JSON.parse(localStorage.getItem('vl_cookie_consent_v1')||'null');return Boolean(c&&c.version===1&&c.expiresAt>Date.now()&&c.marketing);}catch(e){return false;}
+  }
+  function showMessage(text,showSettings){state.hidden=false;message.textContent=text;settings.hidden=!showSettings;settings.style.display=showSettings?'':'none';}
+  function load(){
+    if(!allowed||!near||loaded)return;
+    loaded=true;
+    showMessage('Cargando el buscador de vuelos…',false);
+    var script=document.createElement('script');
+    script.async=true;
+    script.charset='utf-8';
+    script.src='https://tpembd.com/content?currency=usd&trs=533730&shmarker=211686&powered_by=true&locale=es&show_header=true&limit=3&primary_color=00AE98&results_background_color=FFFFFF&form_background_color=FFFFFF&campaign_id=111&promo_id=4478';
+    script.onerror=function(){clearTimeout(timer);showMessage('El buscador externo no está disponible en este momento. Podés utilizar el enlace alternativo de abajo.',false);};
+    function check(){if(mount.querySelector('iframe')||Array.from(mount.children).some(function(el){return el.tagName!=='SCRIPT'&&el.getBoundingClientRect().height>20;})){clearTimeout(timer);state.hidden=true;return true;}return false;}
+    if(window.MutationObserver){observer=new MutationObserver(check);observer.observe(mount,{childList:true,subtree:true,attributes:true});}
+    script.onload=check;
+    timer=setTimeout(function(){if(!check())showMessage('Si el buscador no aparece, puedes utilizar el enlace alternativo de abajo.',false);},12000);
+    mount.appendChild(script);
+  }
+  function setConsent(value){
+    allowed=Boolean(value);
+    if(!allowed){
+      if(loaded){clearTimeout(timer);if(observer)observer.disconnect();mount.replaceChildren();window.location.reload();return;}
+      showMessage('Para mostrar el buscador externo de vuelos, puedes habilitar las cookies de marketing en tu configuración.',true);
+    }else{showMessage('El buscador se cargará al llegar a esta sección.',false);load();}
+  }
+  window.addEventListener('vl:consent-updated',function(event){setConsent(event.detail&&event.detail.marketing);});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){if(entries.some(function(entry){return entry.isIntersecting;})){near=true;io.disconnect();load();}},{rootMargin:'350px 0px'});
+    io.observe(section);
+  }else{near=true;}
+  setConsent(savedMarketing());
+})();
+</script>
 <section class="sec" id="temporada-baja-colombia-espana">
 <div class="sh"><div class="si">📉</div><div class="st">Temporada baja para viajar a España desde Colombia</div></div>
 <div class="sb">
