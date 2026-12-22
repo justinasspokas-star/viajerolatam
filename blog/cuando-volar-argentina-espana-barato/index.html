@@ -402,8 +402,11 @@ article [id]{scroll-margin-top:100px}
 .vl-flight-widget .vl-flight-kicker{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#087C68;margin:0 0 8px}
 .vl-flight-widget h2{font-size:clamp(25px,3.2vw,34px);line-height:1.15;margin:0 0 8px}
 .vl-flight-widget .vl-flight-intro{font-size:14px;line-height:1.6;margin:0 0 16px}
-.vl-flight-widget .vl-flight-mount{width:100%;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
-.vl-flight-widget .vl-flight-mount iframe{max-width:100%!important;width:100%!important;border:0;display:block}
+.vl-flight-widget .vl-flight-mount{width:100%;min-width:0;max-width:100%;overflow:visible}
+/* Preserve the provider's iframe height and automatic resize. */
+.vl-flight-widget .vl-flight-mount iframe{max-width:100%;width:100%;border:0;display:block;min-width:0}
+@media(max-width:768px){.vl-flight-widget .vl-flight-mount iframe{min-height:400px}.vl-flight-widget{padding:10px}}
+@media(max-width:380px){.vl-flight-widget .vl-flight-mount iframe{min-height:460px}}
 .vl-flight-widget .vl-flight-state{padding:16px;background:#F5FBF8;border:1px solid #D5E7E1;border-radius:14px;display:grid;gap:10px}
 .vl-flight-widget .vl-flight-state[hidden]{display:none}
 .vl-flight-widget .vl-flight-state p{margin:0;font-size:13px;line-height:1.5}
@@ -475,7 +478,7 @@ article [id]{scroll-margin-top:100px}
     var script=document.createElement('script');
     script.async=true;
     script.charset='utf-8';
-    script.src='https://tpembd.com/content?currency=usd&trs=533730&shmarker=211686&powered_by=true&locale=es&show_header=true&limit=3&primary_color=00AE98&results_background_color=FFFFFF&form_background_color=FFFFFF&campaign_id=111&promo_id=4478';
+    script.src='https://tpembd.com/content?currency=usd&trs=533730&shmarker=211686&powered_by=true&locale=es&from_name=buenos-aires_ba_ar&to_name=MAD&show_header=true&limit=3&primary_color=00AE98&results_background_color=FFFFFF&form_background_color=FFFFFF&campaign_id=111&promo_id=4478';
     script.onerror=function(){clearTimeout(timer);showMessage('El buscador externo no está disponible en este momento. Podés utilizar el enlace alternativo de abajo.',false);};
     function check(){if(mount.querySelector('iframe')||Array.from(mount.children).some(function(el){return el.tagName!=='SCRIPT'&&el.getBoundingClientRect().height>20;})){clearTimeout(timer);state.hidden=true;return true;}return false;}
     if(window.MutationObserver){observer=new MutationObserver(check);observer.observe(mount,{childList:true,subtree:true,attributes:true});}
