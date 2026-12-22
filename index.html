@@ -2684,6 +2684,17 @@ section#como-funciona.how{position:relative;isolation:isolate;overflow:hidden;ba
 @media(max-width:768px){#comparar #vl-home-comparator-tabs .vl-home-comparator-tab{gap:6px}#comparar #vl-home-comparator-tabs .vl-tab-icon{width:28px;height:28px;flex-basis:28px}#comparar #vl-home-comparator-tabs .vl-home-comparator-tab svg{width:21px;height:21px;flex-basis:21px}}
 @media(max-width:380px){#comparar #vl-home-comparator-tabs .vl-home-comparator-tab{gap:4px}#comparar #vl-home-comparator-tabs .vl-tab-icon{width:25px;height:25px;flex-basis:25px}#comparar #vl-home-comparator-tabs .vl-home-comparator-tab svg{width:19px;height:19px;flex-basis:19px}}
 </style>
+<style id="vl-desktop-flight-scroll-stability">
+/* Only the desktop flights tab: prevent browser scroll anchoring during result reordering. */
+@media(min-width:769px){
+  html.vl-home-flights-active,
+  html.vl-home-flights-active body,
+  html.vl-home-flights-active #comparar,
+  html.vl-home-flights-active #vl-home-flight-panel,
+  html.vl-home-flights-active #vl-home-flight-mount,
+  html.vl-home-flights-active #vl-home-flight-mount iframe{overflow-anchor:none}
+}
+</style>
 </head>
 <body>
 <!-- HOME COMPARADOR PRINCIPAL · 2026-09-07 -->
@@ -3564,6 +3575,7 @@ document.addEventListener('click', function(e){
   }
   function sync(){
     var flights=active==='flights';
+    document.documentElement.classList.toggle('vl-home-flights-active',flights);
     insuranceTab.setAttribute('aria-pressed',String(!flights));
     flightsTab.setAttribute('aria-pressed',String(flights));
     insuranceForm.hidden=flights;
