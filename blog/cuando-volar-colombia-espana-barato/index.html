@@ -612,7 +612,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMobMenu
     var script=document.createElement('script');
     script.async=true;
     script.charset='utf-8';
-    script.src='https://tpembd.com/content?currency=usd&trs=533730&shmarker=211686&powered_by=true&locale=es&show_header=true&limit=3&primary_color=00AE98&results_background_color=FFFFFF&form_background_color=FFFFFF&campaign_id=111&promo_id=4478';
+    script.src='https://tpembd.com/content?currency=usd&trs=533730&shmarker=211686&powered_by=true&locale=es&from_name=bogota_co&to_name=MAD&show_header=true&limit=3&primary_color=00AE98&results_background_color=FFFFFF&form_background_color=FFFFFF&campaign_id=111&promo_id=4478';
     script.onerror=function(){clearTimeout(timer);showMessage('El buscador externo no está disponible en este momento. Podés utilizar el enlace alternativo de abajo.',false);};
     function check(){if(mount.querySelector('iframe')||Array.from(mount.children).some(function(el){return el.tagName!=='SCRIPT'&&el.getBoundingClientRect().height>20;})){clearTimeout(timer);state.hidden=true;return true;}return false;}
     if(window.MutationObserver){observer=new MutationObserver(check);observer.observe(mount,{childList:true,subtree:true,attributes:true});}
